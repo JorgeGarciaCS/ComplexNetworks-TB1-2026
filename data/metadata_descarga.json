@@ -1,5 +1,9 @@
 {
- "fecha_descarga_utc": "2026-11-29T19:31:38+00:00",
+ "fecha_datos_osm_utc": [
+  "2026-11-29T18:38:47Z",
+  "2026-11-29T18:39:45Z"
+ ],
+ "fecha_ejecucion_utc": "2026-11-29T19:51:30+00:00",
  "consultas": {
   "distritos": {
    "funcion": "ox.geocode_to_gdf",

@@ -21297,7 +21297,7 @@
       <data key="d10">[436602513, 24267170]</data>
       <data key="d11">tertiary</data>
       <data key="d12">2</data>
-      <data key="d13">['30', '60']</data>
+      <data key="d13">['60', '30']</data>
       <data key="d14">Avenida Santo Toribio</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
@@ -21903,7 +21903,7 @@
       <data key="d11">residential</data>
       <data key="d12">['2', '3']</data>
       <data key="d13">40</data>
-      <data key="d14">['Calle La Habana', 'Calle José Choquehuanca']</data>
+      <data key="d14">['Calle José Choquehuanca', 'Calle La Habana']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">17.197045965404726</data>
@@ -25588,7 +25588,7 @@
       <data key="d11">secondary</data>
       <data key="d12">2</data>
       <data key="d13">40</data>
-      <data key="d14">['Malecón de la Reserva', 'Malecón Cisneros']</data>
+      <data key="d14">['Malecón Cisneros', 'Malecón de la Reserva']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">414.29291248095785</data>
@@ -29437,7 +29437,7 @@
     <edge source="140355743" target="140355751" id="0">
       <data key="d10">[439921121, 439921122, 1468109875, 1468109876, 1468109878, 1365660060]</data>
       <data key="d11">trunk</data>
-      <data key="d12">['4', '3']</data>
+      <data key="d12">['3', '4']</data>
       <data key="d13">60</data>
       <data key="d14">Circuito de Playas</data>
       <data key="d15">True</data>
@@ -29780,7 +29780,7 @@
     <edge source="197657722" target="197660496" id="0">
       <data key="d10">[19070444, 1150575940]</data>
       <data key="d11">residential</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">['40', '30']</data>
       <data key="d14">['Calle General Federico Recavarren', 'Calle Trípoli']</data>
       <data key="d15">True</data>
@@ -31760,7 +31760,7 @@
       <data key="d10">[405564528, 119129515]</data>
       <data key="d11">residential</data>
       <data key="d13">40</data>
-      <data key="d14">['Calle Ayacucho', 'Calle General Borgoño']</data>
+      <data key="d14">['Calle General Borgoño', 'Calle Ayacucho']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">73.82475808534231</data>
@@ -41458,7 +41458,7 @@
       <data key="d11">secondary</data>
       <data key="d12">2</data>
       <data key="d13">45</data>
-      <data key="d14">['Avenida Del Ejército', 'Avenida Augusto Pérez Araníbar']</data>
+      <data key="d14">['Avenida Augusto Pérez Araníbar', 'Avenida Del Ejército']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">86.59596848451689</data>
@@ -41591,7 +41591,7 @@
     <edge source="262728027" target="262728029" id="0">
       <data key="d10">[24266817, 111935106, 405562597, 1469334607]</data>
       <data key="d11">residential</data>
-      <data key="d14">['Santa Cruz', 'Calle Teniente Paul de Beaudiez', 'Calle José Gómez']</data>
+      <data key="d14">['Calle Teniente Paul de Beaudiez', 'Calle José Gómez', 'Santa Cruz']</data>
       <data key="d15">False</data>
       <data key="d16">[False, True]</data>
       <data key="d17">270.12773011566014</data>
@@ -41624,7 +41624,7 @@
       <data key="d11">residential</data>
       <data key="d12">2</data>
       <data key="d13">['40', '30']</data>
-      <data key="d14">['Santa Cruz', 'Calle Teniente Paul de Beaudiez', 'Calle José Gómez']</data>
+      <data key="d14">['Calle Teniente Paul de Beaudiez', 'Calle José Gómez', 'Santa Cruz']</data>
       <data key="d15">False</data>
       <data key="d16">[False, True]</data>
       <data key="d17">270.1277301156602</data>
@@ -47380,7 +47380,7 @@
     <edge source="263105459" target="4022630396" id="0">
       <data key="d10">[39683130, 399530851, 171581218]</data>
       <data key="d11">motorway_link</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">50</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
@@ -47402,7 +47402,7 @@
     <edge source="263105460" target="316626660" id="0">
       <data key="d10">[1363489605, 338239934]</data>
       <data key="d11">motorway</data>
-      <data key="d12">['4', '3']</data>
+      <data key="d12">['3', '4']</data>
       <data key="d13">60</data>
       <data key="d14">Vía Expresa Luis Fernán Bedoya Reyes</data>
       <data key="d15">True</data>
@@ -52220,9 +52220,9 @@
     <edge source="263636369" target="12374206471" id="0">
       <data key="d10">[37614648, 436779618, 1494674461]</data>
       <data key="d11">residential</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">40</data>
-      <data key="d14">['Avenida Paseo de la República', 'Calle Felipe Sassone']</data>
+      <data key="d14">['Calle Felipe Sassone', 'Avenida Paseo de la República']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">241.40762173584093</data>
@@ -52657,7 +52657,7 @@
     <edge source="263640436" target="263640458" id="0">
       <data key="d10">[1050435648, 24316065, 24316064]</data>
       <data key="d11">motorway_link</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">['80', '60']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
@@ -56575,7 +56575,7 @@
       <data key="d10">[24332616, 377673809, 24332443]</data>
       <data key="d11">residential</data>
       <data key="d13">['40', '30']</data>
-      <data key="d14">['Avenida General Recavarren', 'Los Guacamayos', 'Prolongación Kiwi']</data>
+      <data key="d14">['Los Guacamayos', 'Prolongación Kiwi', 'Avenida General Recavarren']</data>
       <data key="d15">False</data>
       <data key="d16">[False, True]</data>
       <data key="d17">284.6883230538323</data>
@@ -57350,7 +57350,7 @@
       <data key="d10">[24332616, 377673809, 24332443]</data>
       <data key="d11">residential</data>
       <data key="d13">['40', '30']</data>
-      <data key="d14">['Avenida General Recavarren', 'Los Guacamayos', 'Prolongación Kiwi']</data>
+      <data key="d14">['Los Guacamayos', 'Prolongación Kiwi', 'Avenida General Recavarren']</data>
       <data key="d15">False</data>
       <data key="d16">[False, True]</data>
       <data key="d17">284.6883230538322</data>
@@ -57360,7 +57360,7 @@
       <data key="d10">[612343424, 1333516958, 24332614]</data>
       <data key="d11">residential</data>
       <data key="d13">30</data>
-      <data key="d14">['Prolongación Los Faisanes', 'Los Quetzales', 'Prolongación los Cuculies']</data>
+      <data key="d14">['Prolongación los Cuculies', 'Los Quetzales', 'Prolongación Los Faisanes']</data>
       <data key="d15">False</data>
       <data key="d16">[False, True]</data>
       <data key="d17">178.77885757278824</data>
@@ -57978,7 +57978,7 @@
     <edge source="263945899" target="263945908" id="0">
       <data key="d10">[24332728, 1365587167]</data>
       <data key="d11">motorway_link</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">['50', '60']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
@@ -60206,7 +60206,7 @@
     <edge source="377067042" target="3245719727" id="0">
       <data key="d10">[430610768, 33236908]</data>
       <data key="d11">residential</data>
-      <data key="d14">['Calle Marco A. Schennone Oliva', 'Calle Comandante Schenome']</data>
+      <data key="d14">['Calle Comandante Schenome', 'Calle Marco A. Schennone Oliva']</data>
       <data key="d15">False</data>
       <data key="d16">False</data>
       <data key="d17">124.28143146951054</data>
@@ -62411,7 +62411,7 @@
       <data key="d10">[612343424, 24332614, 1333516958]</data>
       <data key="d11">residential</data>
       <data key="d13">30</data>
-      <data key="d14">['Prolongación Los Faisanes', 'Los Quetzales', 'Prolongación los Cuculies']</data>
+      <data key="d14">['Prolongación los Cuculies', 'Los Quetzales', 'Prolongación Los Faisanes']</data>
       <data key="d15">False</data>
       <data key="d16">[False, True]</data>
       <data key="d17">178.7788575727882</data>
@@ -66120,7 +66120,7 @@
       <data key="d11">tertiary</data>
       <data key="d12">['2', '3']</data>
       <data key="d13">['40', '50', '30']</data>
-      <data key="d14">['Avenida Enrique Canaval y Moreyra', 'Calle 21']</data>
+      <data key="d14">['Calle 21', 'Avenida Enrique Canaval y Moreyra']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">185.11887676560747</data>
@@ -66483,7 +66483,7 @@
       <data key="d11">tertiary</data>
       <data key="d12">['2', '3']</data>
       <data key="d13">['50', '30']</data>
-      <data key="d14">['Calle Cuarentiuno', 'Avenida Enrique Canaval y Moreyra']</data>
+      <data key="d14">['Avenida Enrique Canaval y Moreyra', 'Calle Cuarentiuno']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">131.03035987395666</data>
@@ -70867,7 +70867,7 @@
     <edge source="445257638" target="445257673" id="0">
       <data key="d10">[37927377, 37927375]</data>
       <data key="d11">residential</data>
-      <data key="d14">['Octavio Paz', 'Daniel Cruz']</data>
+      <data key="d14">['Daniel Cruz', 'Octavio Paz']</data>
       <data key="d15">False</data>
       <data key="d16">False</data>
       <data key="d17">135.79215973133756</data>
@@ -70902,7 +70902,7 @@
     <edge source="445257673" target="445257638" id="0">
       <data key="d10">[37927377, 37927375]</data>
       <data key="d11">residential</data>
-      <data key="d14">['Octavio Paz', 'Daniel Cruz']</data>
+      <data key="d14">['Daniel Cruz', 'Octavio Paz']</data>
       <data key="d15">False</data>
       <data key="d16">True</data>
       <data key="d17">135.79215973133756</data>
@@ -73609,7 +73609,7 @@
       <data key="d11">tertiary</data>
       <data key="d12">3</data>
       <data key="d13">50</data>
-      <data key="d14">['Avenida Juan de Arona', 'Avenida Enrique Canaval y Moreyra']</data>
+      <data key="d14">['Avenida Enrique Canaval y Moreyra', 'Avenida Juan de Arona']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">69.42159047911207</data>
@@ -77224,7 +77224,7 @@
       <data key="d10">[24332265, 436909026, 436909036]</data>
       <data key="d11">residential</data>
       <data key="d13">['40', '30']</data>
-      <data key="d14">['Calle San Alberto', 'San Fernando', 'Pasaje Santa Lucía']</data>
+      <data key="d14">['Calle San Alberto', 'Pasaje Santa Lucía', 'San Fernando']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">242.6266481039551</data>
@@ -78429,7 +78429,7 @@
       <data key="d11">tertiary</data>
       <data key="d12">3</data>
       <data key="d13">50</data>
-      <data key="d14">['Avenida Juan de Arona', 'Avenida Enrique Canaval y Moreyra']</data>
+      <data key="d14">['Avenida Enrique Canaval y Moreyra', 'Avenida Juan de Arona']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">68.5231009453187</data>
@@ -80518,7 +80518,7 @@
     <edge source="2086871757" target="475735708" id="0">
       <data key="d10">[231406898, 654339838]</data>
       <data key="d11">primary</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">['40', '30']</data>
       <data key="d14">Avenida República de Panamá</data>
       <data key="d15">True</data>
@@ -81038,7 +81038,7 @@
     <edge source="2664407950" target="4022477612" id="0">
       <data key="d10">[603524444, 1364169046]</data>
       <data key="d11">motorway_link</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">36.05324248979571</data>
@@ -82132,7 +82132,7 @@
     <edge source="3245719727" target="377067042" id="0">
       <data key="d10">[430610768, 33236908]</data>
       <data key="d11">residential</data>
-      <data key="d14">['Calle Marco A. Schennone Oliva', 'Calle Comandante Schenome']</data>
+      <data key="d14">['Calle Comandante Schenome', 'Calle Marco A. Schennone Oliva']</data>
       <data key="d15">False</data>
       <data key="d16">True</data>
       <data key="d17">124.28143146951054</data>
@@ -83822,7 +83822,7 @@
     <edge source="3454414676" target="3454414676" id="0">
       <data key="d10">[531285057, 338367390, 111958327]</data>
       <data key="d11">residential</data>
-      <data key="d14">['Calle José Sabogal', 'Parque José Sabogal']</data>
+      <data key="d14">['Parque José Sabogal', 'Calle José Sabogal']</data>
       <data key="d15">False</data>
       <data key="d16">[False, True]</data>
       <data key="d17">146.85901631406688</data>
@@ -83831,7 +83831,7 @@
     <edge source="3454414676" target="3454414676" id="1">
       <data key="d10">[531285057, 338367390, 111958327]</data>
       <data key="d11">residential</data>
-      <data key="d14">['Calle José Sabogal', 'Parque José Sabogal']</data>
+      <data key="d14">['Parque José Sabogal', 'Calle José Sabogal']</data>
       <data key="d15">False</data>
       <data key="d16">[False, True]</data>
       <data key="d17">146.85901631406688</data>
@@ -84358,7 +84358,7 @@
     <edge source="3810251604" target="4033757926" id="0">
       <data key="d10">[377641656, 24294979]</data>
       <data key="d11">residential</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">40</data>
       <data key="d14">Calle Las Azucenas</data>
       <data key="d15">True</data>
@@ -84778,7 +84778,7 @@
       <data key="d10">[588176003, 588176004, 394399942, 34110351, 149071668]</data>
       <data key="d19">yes</data>
       <data key="d11">tertiary</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">40</data>
       <data key="d14">['Malecón Diez Canseco', 'Avenida General José de San Martín']</data>
       <data key="d15">True</data>
@@ -84897,7 +84897,7 @@
     <edge source="4022477612" target="4022477640" id="0">
       <data key="d10">[261105737, 28796851]</data>
       <data key="d11">secondary</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">30</data>
       <data key="d14">Avenida Pablo Carriquirry Maurer</data>
       <data key="d15">True</data>
@@ -85438,7 +85438,7 @@
       <data key="d10">[115410024, 24266957]</data>
       <data key="d11">residential</data>
       <data key="d13">30</data>
-      <data key="d14">['Calle Atenas', 'Calle Godofredo García']</data>
+      <data key="d14">['Calle Godofredo García', 'Calle Atenas']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">134.42756982309632</data>
@@ -88338,9 +88338,9 @@
     <edge source="4331411111" target="12332991279" id="0">
       <data key="d10">[1333063100, 24266695]</data>
       <data key="d11">residential</data>
-      <data key="d12">['2', '1']</data>
+      <data key="d12">['1', '2']</data>
       <data key="d13">30</data>
-      <data key="d14">['Calle Contralmirante Villar', 'Calle Manuel Tovar']</data>
+      <data key="d14">['Calle Manuel Tovar', 'Calle Contralmirante Villar']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">49.895054708972665</data>
@@ -88389,7 +88389,7 @@
     <edge source="4331658826" target="316808068" id="0">
       <data key="d10">[1365660094, 435231814, 435231815]</data>
       <data key="d11">trunk</data>
-      <data key="d12">['4', '3']</data>
+      <data key="d12">['3', '4']</data>
       <data key="d13">60</data>
       <data key="d14">Circuito de Playas</data>
       <data key="d15">True</data>
@@ -89699,8 +89699,8 @@
     <edge source="4344656891" target="4741179721" id="0">
       <data key="d10">[621811695, 70130680, 1365660057, 1365660058, 1365660059, 1423505341, 1423505342]</data>
       <data key="d11">trunk</data>
-      <data key="d12">['4', '3']</data>
-      <data key="d13">['40', '60', '80']</data>
+      <data key="d12">['3', '4']</data>
+      <data key="d13">['40', '80', '60']</data>
       <data key="d14">Circuito de Playas</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
@@ -89932,7 +89932,7 @@
       <data key="d11">residential</data>
       <data key="d12">2</data>
       <data key="d13">['60', '30']</data>
-      <data key="d14">['Jirón Medrano Silva', 'Jirón Rosendo Vidaurre']</data>
+      <data key="d14">['Jirón Rosendo Vidaurre', 'Jirón Medrano Silva']</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
       <data key="d17">81.24055562645255</data>
@@ -94604,7 +94604,7 @@
     <edge source="6129187679" target="6128880207" id="0">
       <data key="d10">[1365660064, 515297291, 440108430, 1365660063]</data>
       <data key="d11">trunk</data>
-      <data key="d12">['4', '3']</data>
+      <data key="d12">['3', '4']</data>
       <data key="d13">['80', '60']</data>
       <data key="d14">Circuito de Playas</data>
       <data key="d15">True</data>
@@ -95337,7 +95337,7 @@
       <data key="d10">[1385984698, 129822379]</data>
       <data key="d11">secondary</data>
       <data key="d12">2</data>
-      <data key="d13">['30', '60']</data>
+      <data key="d13">['60', '30']</data>
       <data key="d14">Avenida Los Conquistadores</data>
       <data key="d15">True</data>
       <data key="d16">False</data>
@@ -97186,7 +97186,7 @@
     <edge source="10748661752" target="257946205" id="0">
       <data key="d10">[1365660053, 1365660054, 1365660055]</data>
       <data key="d11">trunk</data>
-      <data key="d12">['4', '3']</data>
+      <data key="d12">['3', '4']</data>
       <data key="d13">80</data>
       <data key="d14">Circuito de Playas</data>
       <data key="d15">True</data>
@@ -100718,7 +100718,7 @@
       <data key="d17">98.3783950197353</data>
       <data key="d18">LINESTRING (-77.01816 -12.1253219, -77.0181552 -12.1256029, -77.0181465 -12.1260769, -77.0181457 -12.1261258, -77.0181441 -12.1262065)</data>
     </edge>
-    <data key="d0">2026-11-29 14:31:40</data>
+    <data key="d0">2026-11-29 14:51:32</data>
     <data key="d1">OSMnx 2.1.1</data>
     <data key="d2">epsg:4326</data>
     <data key="d3">True</data>
