@@ -45,8 +45,11 @@ Con [uv](https://docs.astral.sh/uv/):
 uv venv --python 3.13 .venv
 uv pip install -r requirements.txt
 .venv\Scripts\python.exe scripts\ejecutar_todo.py --desde 02   # sin conexión, desde data/
-.venv\Scripts\python.exe scripts\ejecutar_todo.py              # desde 01: vuelve a descargar de OSM
+.venv\Scripts\python.exe scripts\ejecutar_todo.py              # desde 01 (usa data/cache/ si existe)
 ```
+
+Para una **descarga nueva** desde OSM, vacía antes `data/cache/`: si no, `01` reutiliza las
+respuestas guardadas de Overpass y la fecha de los datos sigue siendo la anterior.
 
 En Linux, `.venv/bin/python` en lugar de `.venv\Scripts\python.exe`. Las instrucciones
 completas de instalación (incluido `rtree`) se terminan en T11.
