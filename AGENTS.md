@@ -35,8 +35,8 @@ están en `src/config.py`. **Solo `01` consulta OSM**; `02`–`06` leen únicame
 | Notebook | Entrada | Salida | Qué hace |
 |---|---|---|---|
 | `01_descarga_osm` | Nominatim y Overpass | `data/lima4_drive.graphml`/`.gpkg`, `lima4_distritos.gpkg`, `lima4_pois.gpkg`, `metadata_descarga.json` | Descarga sobre la unión de los 4 distritos con `simplify=True` (y mide la red sin simplificar), aplica el `assert` de tamaño y registra la fecha, las consultas y las versiones |
-| `02_limpieza_y_proyeccion` | `lima4_drive.graphml`, `lima4_distritos.gpkg` | `lima4_drive_proj.graphml` | Proyección a EPSG:32718, atributo `distrito` por join espacial, faltantes e imputación de `maxspeed` (falta `travel_time`) |
-| `03_capas_poi` | `lima4_drive_proj.graphml`, `lima4_pois.gpkg` | `lima4_drive_poi.graphml` | Une los POI atractores al nodo más cercano (`poi_count`) |
+| `02_limpieza_y_proyeccion` | `lima4_drive.graphml`, `lima4_distritos.gpkg` | `lima4_drive_proj.graphml` | Proyección a EPSG:32718, `distrito` por join espacial, % de faltantes (total y por distrito), restricción al SCC gigante (D10), `speed_kph` y `travel_time` (D6) |
+| `03_capas_poi` | `lima4_drive_proj.graphml`, `lima4_pois.gpkg` | `lima4_drive_poi.graphml` | Proyecta los POI, los clasifica (salud, educación, comercio) y los une al nodo más cercano (`poi_count`) |
 | `04_eda_metricas_globales` | `lima4_drive_poi.graphml`, `lima4_distritos.gpkg` | cifras | Métricas globales normalizadas por km² |
 | `05_centralidades_corredores` | `lima4_drive_poi.graphml` | `lima4_drive_centralities.graphml` | Betweenness y closeness exactas, y nodos críticos (top 5 %) |
 | `06_cartografia` | `lima4_drive_centralities.graphml`, `lima4_distritos.gpkg` | `docs/img/*.png` | Mapas con límites distritales, escala, norte y leyenda |

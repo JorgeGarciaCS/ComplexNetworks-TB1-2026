@@ -57,15 +57,26 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
   aproxima, hay que declarar `k`, `seed=42` y el error frente a la exacta en una muestra
   (AGENTS §3.6).
 
-### D6. Imputación de `maxspeed`
-- **Decisión:** los faltantes se imputan por tipo de vía (`highway`) con un diccionario
-  manual (primary 50, secondary 40, tertiary 30, residential 20, el resto 30 km/h).
-- **Alternativas:** `ox.add_edge_speeds` (media observada por `highway`), eliminar las
-  aristas sin dato o usar una velocidad constante.
-- **Por qué:** se conserva el 100 % de la conectividad y la jerarquía vial. **Revisar en el
-  TF:** las velocidades del diccionario no tienen fuente, y `add_edge_speeds` sí sale de los
-  datos.
-- **Fuente:** Hito 1 (notebook `02`). El % de faltantes se reporta con anclas.
+### D6. Velocidad y tiempo de viaje (cerrada en el bloque A)
+- **Decisión:** `ox.add_edge_speeds` imputa `speed_kph` en las aristas sin `maxspeed` con la
+  **media observada** del mismo tipo de vía (`highway`), o la media global si el tipo no
+  tiene ningún dato; `ox.add_edge_travel_times` calcula `travel_time`. El atributo
+  `maxspeed` original no se sobrescribe. `lanes` y `name` no se imputan, porque ningún
+  cálculo los usa.
+- **Alternativas:** el diccionario manual del Hito 1 (primary 50, secondary 40, tertiary 30,
+  residential 20 y el resto 30 km/h), eliminar las aristas sin dato o usar una velocidad
+  constante.
+- **Por qué:** las velocidades del diccionario no tenían fuente; las de `add_edge_speeds`
+  salen de los propios datos de OSM del área y mantienen la jerarquía vial. Se conserva el
+  100 % de las aristas.
+- **Detalles:** una arista tiene velocidad *observada* solo si OSMnx puede leer un número de
+  su `maxspeed` (parser `ox.routing._clean_maxspeed`). Textos como `maxspeed='none'` (los
+  `busway` del Metropolitano) cuentan como imputados. Las listas de `highway` se ordenan
+  antes de imputar, porque su orden tras la simplificación cambia entre ejecuciones y la
+  imputación agrupa por el primer tipo (veredicto A ronda 1, H1).
+- **Fuente:** documentación de `ox.routing.add_edge_speeds` (osmnx 2.1.1). La etiqueta
+  ausente se registra en `pct.sin_*` (grafo descargado) y la velocidad imputada en
+  `pct.speed_imputada` (grafo de análisis).
 
 ### D7. Umbral de "corredor crítico"
 - **Decisión:** el top 5 % de nodos y de aristas por betweenness.
@@ -86,3 +97,17 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
 - **Alternativas:** dejarlo como trabajo futuro.
 - **Por qué:** se anunció en el Hito 1 y aporta a Rigor e Interpretación.
 - **Fuente:** decisión del equipo del 28/11/2026.
+
+### D10. Componentes desconectados: componente fuertemente conexo gigante
+- **Decisión:** `01` conserva el mayor componente débilmente conexo (`retain_all=False`) y
+  `02` restringe el grafo de análisis al **componente fuertemente conexo (SCC) gigante**. Los
+  conteos de la descarga (`red.nodos`, `red.*.<distrito>`) se registran antes de restringir,
+  y los del análisis, en `red.*_scc`.
+- **Alternativas:** analizar el componente débil completo (con pares sin ruta), o tratar el
+  grafo como no dirigido.
+- **Por qué:** en un grafo dirigido, un nodo fuera del SCC gigante no tiene ruta de ida y
+  vuelta con el resto (casi siempre por sentidos únicos en el borde del área). Closeness,
+  eficiencia global y diámetro exigen que todo par sea alcanzable; así se definen sin casos
+  especiales y la red sigue respetando `oneway`.
+- **Fuente:** enunciado §3.1 ("tratamiento de componentes desconectados"). La fracción que
+  se conserva queda en `pct.nodos_en_scc`.
