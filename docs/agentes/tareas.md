@@ -9,7 +9,7 @@ salida concreta.
 
 | Tarea | Título | Defiende | Depende de | Rúbrica | Estado |
 |---|---|---|---|---|---|
-| T0 | Organización multiagente y flujo local | Jose | — | Reproducibilidad | EN REVISIÓN |
+| T0 | Organización multiagente y flujo local | Jose | — | Reproducibilidad | APROBADA (sin ronda de juez, ver T0) |
 | T1 | Área ampliada (4 distritos) | Jorge | T0 | Datos | PENDIENTE |
 | T2 | Cifras ancladas e informe del Hito 1 | Jorge | T1 | Reproducibilidad | PENDIENTE |
 | T3 | Calidad de datos y trazabilidad | Jorge | T1 | Datos | PENDIENTE |
@@ -26,6 +26,7 @@ salida concreta.
 ---
 
 ## T0. Organización multiagente y flujo local
+> Integrada sin ronda de juez el 29/11/2026, por decisión de Jose: solo organiza el repo, no toca datos, cifras ni contenido evaluable. El juez se estrena en T1.
 - [ ] Existen `AGENTS.md` (≤ 12 000 caracteres, `wc -m AGENTS.md`) y `CLAUDE.md` (empieza
       con `@AGENTS.md`).
 - [ ] Existen el rol, la skill y el workflow del juez en `.agents/`, con el flujo local y sin

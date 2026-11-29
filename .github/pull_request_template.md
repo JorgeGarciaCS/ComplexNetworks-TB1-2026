@@ -1,10 +1,10 @@
 ## Trabajo Final, Hito 2 (EB1)
-PR único `tf/hito2 → main`. Cada tarea se revisó en local antes de integrarse.
+PR único `tf/hito2 → main`. Cada tarea se revisó en local antes de integrarse, salvo las excepciones indicadas en la tabla.
 
 ## Tareas y veredictos
 | Tarea | Rama | Veredicto final | Rondas | Defiende |
 |---|---|---|---|---|
-| T0 |  | `docs/agentes/revisiones/T0/ronda-1.md` · APROBADO |  |  |
+| T0 | `feature/T0-organizacion` | Sin ronda: solo organización (ver `docs/agentes/tareas.md`) | 0 | Jose |
 
 ## Verificación
 - [ ] `python scripts/ejecutar_todo.py` en verde, en una máquina limpia
