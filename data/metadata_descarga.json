@@ -1,5 +1,5 @@
 {
- "fecha_descarga_utc": "2026-11-29T18:38:58+00:00",
+ "fecha_descarga_utc": "2026-11-29T19:31:38+00:00",
  "consultas": {
   "distritos": {
    "funcion": "ox.geocode_to_gdf",
@@ -14,9 +14,9 @@
    "funcion": "ox.graph_from_polygon",
    "poligono": "union de los 4 distritos",
    "network_type": "drive",
-   "simplify": false,
+   "simplify": true,
    "retain_all": false,
-   "post": "ox.simplify_graph"
+   "medicion_sin_simplificar": "misma llamada con simplify=False (cache compartida)"
   },
   "pois": {
    "funcion": "ox.features_from_polygon",

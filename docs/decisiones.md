@@ -21,13 +21,16 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
   `distrito` por join espacial en EPSG:32718; los pocos que caen fuera de todo polígono
   toman el más cercano. Las aristas cuentan en el distrito de su nodo de origen.
 
-### D1b. Simplificación en dos pasos
-- **Decisión:** `graph_from_polygon(..., simplify=False)` y después `ox.simplify_graph(G)`.
-- **Alternativas:** `simplify=True` directamente.
-- **Por qué:** el resultado es el mismo que `simplify=True`, como pide el enunciado, pero así
-  se puede registrar el conteo antes y después (`red.*_sin_simplificar`) y explicar el
-  efecto de la simplificación.
-- **Fuente:** enunciado ("usar simplify=True y explicar el efecto…").
+### D1b. Simplificación: `simplify=True`, y `simplify=False` solo para medir
+- **Decisión:** el grafo del análisis sale de `graph_from_polygon(..., simplify=True)`. Una
+  segunda llamada idéntica con `simplify=False` sirve solo para registrar el conteo sin
+  simplificar (`red.*_sin_simplificar`). Las dos comparten la respuesta de Overpass en caché.
+- **Alternativa descartada:** `simplify=False` seguido de `ox.simplify_graph(G)` (primera
+  versión de T1). **No equivale** a `simplify=True`: OSMnx simplifica el grafo con buffer de
+  500 m *antes* de recortarlo al polígono, mientras que simplificar después del recorte deja
+  nodos de geometría espurios en el borde y pierde intersecciones reales del perímetro.
+- **Fuente:** enunciado ("usar simplify=True y explicar el efecto…"), código de
+  `ox.graph.graph_from_polygon` en osmnx 2.1.1 y veredicto T1 ronda 1 (H1).
 
 ### D2. `network_type='drive'`
 - **Decisión:** red vehicular.

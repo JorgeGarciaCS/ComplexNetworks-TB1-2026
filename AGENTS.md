@@ -34,7 +34,7 @@ están en `src/config.py`. **Solo `01` consulta OSM**; `02`–`06` leen únicame
 
 | Notebook | Entrada | Salida | Qué hace |
 |---|---|---|---|
-| `01_descarga_osm` | Nominatim y Overpass | `data/lima4_drive.graphml`/`.gpkg`, `lima4_distritos.gpkg`, `lima4_pois.gpkg`, `metadata_descarga.json` | Descarga sobre la unión de los 4 distritos, simplifica en dos pasos, aplica el `assert` de tamaño y registra la fecha, las consultas y las versiones |
+| `01_descarga_osm` | Nominatim y Overpass | `data/lima4_drive.graphml`/`.gpkg`, `lima4_distritos.gpkg`, `lima4_pois.gpkg`, `metadata_descarga.json` | Descarga sobre la unión de los 4 distritos con `simplify=True` (y mide la red sin simplificar), aplica el `assert` de tamaño y registra la fecha, las consultas y las versiones |
 | `02_limpieza_y_proyeccion` | `lima4_drive.graphml`, `lima4_distritos.gpkg` | `lima4_drive_proj.graphml` | Proyección a EPSG:32718, atributo `distrito` por join espacial, faltantes e imputación de `maxspeed` (falta `travel_time`) |
 | `03_capas_poi` | `lima4_drive_proj.graphml`, `lima4_pois.gpkg` | `lima4_drive_poi.graphml` | Une los POI atractores al nodo más cercano (`poi_count`) |
 | `04_eda_metricas_globales` | `lima4_drive_poi.graphml`, `lima4_distritos.gpkg` | cifras | Métricas globales normalizadas por km² |
@@ -126,9 +126,9 @@ enunciado) no cuenta. Ningún agente simula el veredicto de otro.
 
 ## 7. Comandos
 
-El entorno se gestiona con **uv** en `.venv/`. Con el venv activo
-(`.venv\Scripts\activate` en Windows, `source .venv/bin/activate` en Linux), `python` es el
-del venv.
+El entorno se gestiona con **uv** en `.venv/`. En los comandos de abajo, `python` es el del
+venv. En Windows se llama directamente a `.venv\Scripts\python.exe` (en PowerShell,
+`activate` suele fallar por la `ExecutionPolicy`); en Linux, `.venv/bin/python`.
 
 ```
 uv venv --python 3.13 .venv
