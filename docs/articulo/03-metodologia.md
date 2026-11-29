@@ -90,9 +90,11 @@ de comercio mayor <!-- CIFRA: red.pois.comercio = 63 --> (centros comerciales y 
 - **Betweenness exacta** de nodos y de aristas, por longitud y por tiempo, sin muestreo
   (D5). Los rankings se comparan con la correlación de Spearman y con el índice de Jaccard de
   sus conjuntos más altos. Spearman es una correlación de rangos: compara el orden de los
-  nodos y no sus valores, lo que la hace adecuada para la betweenness, cuya distribución está
-  muy sesgada (pocos elementos concentran valores muy altos). Jaccard mide cuánto se
-  solapan los conjuntos críticos de dos rankings.
+  elementos (nodos o aristas) y no sus valores, lo que la hace adecuada para la betweenness,
+  cuya distribución está muy sesgada (pocos elementos concentran valores muy altos). Jaccard
+  mide cuánto se solapan los conjuntos críticos de dos rankings: $J(A, B) = |A \cap B| / |A
+  \cup B|$, el tamaño de la intersección entre el de la unión, de 0 (ningún elemento en común)
+  a 1 (conjuntos idénticos).
 - **Corredores críticos:** el 5 % de nodos y de aristas con mayor betweenness por longitud
   (D7), contrastado con las vías arteriales de OSM (`motorway`, `trunk`, `primary`,
   `secondary` y sus enlaces; D11), con los POI y con umbrales de 1 % y 10 % como análisis de
