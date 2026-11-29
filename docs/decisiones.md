@@ -39,10 +39,23 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
   sentidos (`oneway`) y jerarquía vial.
 - **Fuente:** Hito 1 y enunciado (tema 2).
 
-### D3. Grafo dirigido o no dirigido
-- **PENDIENTE.** El Hito 1 trabajó con el `MultiDiGraph` de OSMnx (respeta `oneway`). Falta
-  decidir qué métricas se calculan sobre la versión no dirigida (clustering, por ejemplo) y
-  justificarlo.
+### D3. Grafo dirigido o no dirigido (cerrada en el bloque B)
+- **Decisión:** lo que depende de rutas (betweenness, closeness, eficiencia global, diámetro,
+  PageRank y la simulación de cortes) se calcula en el **`MultiDiGraph` dirigido**, que
+  respeta `oneway`. El grado, $P(k)$, el clustering, los puentes y la comparación con los
+  modelos nulos se calculan en el **grafo simple no dirigido** (mínima longitud entre aristas
+  paralelas o de sentido opuesto).
+- **Alternativas:** todo dirigido, o todo no dirigido.
+- **Por qué:** los sentidos de circulación cambian las rutas más cortas y, con ellas, los
+  corredores. Pero el grado de una intersección es el número de intersecciones vecinas, el
+  clustering de networkx no está definido para multigrafos dirigidos, y los modelos nulos no
+  tienen sentidos de circulación.
+- **Eficiencia global sobre el `MultiDiGraph`** (`src/redes.py`, la misma en `04` y `08`):
+  $E = \frac{1}{N(N-1)}\sum_{i \neq j} 1/d_{ij}$ (Latora y Marchiori), con $d_{ij}$ la distancia
+  dirigida más corta en metros, usando entre aristas paralelas la de menor `length`; un par
+  sin ruta aporta 0. Se reporta $E/E_{ideal}$, con $E_{ideal}$ calculada con distancias
+  euclidianas sobre los mismos pares.
+- **Fuente:** enunciado §3.2 ("dirigido o no dirigido; justificación respecto de oneway").
 
 ### D4. Pesos: longitud y tiempo de viaje
 - **Decisión:** la betweenness se calcula dos veces, con `weight='length'` y con
@@ -52,10 +65,17 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
   geometría. Si los dos rankings coinciden, el resultado es más robusto.
 - **Fuente:** definición de "hecho" (AGENTS §6).
 
-### D5. Betweenness exacta o aproximada
-- **PENDIENTE.** Depende del tamaño del grafo ampliado y del tiempo de cómputo. Si se
-  aproxima, hay que declarar `k`, `seed=42` y el error frente a la exacta en una muestra
-  (AGENTS §3.6).
+### D5. Betweenness exacta (cerrada en el bloque B)
+- **Decisión:** betweenness **exacta** de nodos y de aristas (todos los pares, sin `k`), por
+  longitud y por tiempo. Cada cálculo tarda pocos minutos (tiempos impresos en `05`).
+- **Alternativas:** aproximación por muestreo con `k` orígenes.
+- **Por qué:** con el tamaño del grafo de análisis el cálculo exacto es factible, y así no hay
+  error de muestreo que declarar (AGENTS §3.6).
+- **Muestreo en otros cálculos:** la eficiencia del modelo nulo (`07`) y de los cortes (`08`)
+  sí se estima con una muestra fija de orígenes (`seed = 42`), con su error frente al cálculo
+  exacto registrado en `error.*`.
+- **Fuente:** enunciado ("se admite betweenness aproximada… siempre que se declare… y se
+  discuta el error").
 
 ### D6. Velocidad y tiempo de viaje (cerrada en el bloque A)
 - **Decisión:** `ox.add_edge_speeds` imputa `speed_kph` en las aristas sin `maxspeed` con la
@@ -70,8 +90,11 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
   salen de los propios datos de OSM del área y mantienen la jerarquía vial. Se conserva el
   100 % de las aristas.
 - **Detalles:** una arista tiene velocidad *observada* solo si OSMnx puede leer un número de
-  su `maxspeed` (parser `ox.routing._clean_maxspeed`). Textos como `maxspeed='none'` (los
-  `busway` del Metropolitano) cuentan como imputados. Las listas de `highway` se ordenan
+  su `maxspeed` (parser `ox.routing._clean_maxspeed`); un texto no numérico cuenta como
+  imputado. En la descarga, los únicos así eran los `busway` del Metropolitano
+  (`maxspeed='none'`), que D12 excluye antes de imputar, así que el parser queda como garantía.
+  `pct.sin_maxspeed` y `pct.speed_imputada` difieren porque se miden sobre grafos distintos
+  (descargado frente a análisis). Las listas de `highway` se ordenan
   antes de imputar, porque su orden tras la simplificación cambia entre ejecuciones y la
   imputación agrupa por el primer tipo (veredicto A ronda 1, H1).
 - **Fuente:** documentación de `ox.routing.add_edge_speeds` (osmnx 2.1.1). La etiqueta
@@ -82,21 +105,36 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
 - **Decisión:** el top 5 % de nodos y de aristas por betweenness.
 - **Alternativas:** el top 1 % o el top 10 %, o un umbral por desviación estándar.
 - **Por qué:** es el criterio del Hito 1 y deja un número de corredores interpretable en el
-  mapa. Conviene comprobar la sensibilidad con el top 1 % y el top 10 %.
+  mapa. La sensibilidad con el top 1 % y el top 10 % se mide en `05` §6 (`*.q1`, `*.q10`).
 - **Fuente:** Hito 1.
 
-### D8. Modelo nulo
-- **PENDIENTE.** Grilla regular de densidad equivalente, o grafo aleatorio espacial con los
-  mismos nodos y aristas (reconexión que preserve el grado). Hay que elegir uno y
-  justificarlo.
+### D8. Modelo nulo (cerrada en el bloque B)
+- **Decisión:** dos modelos nulos, comparados con la red real como grafos simples no
+  dirigidos con peso `length`: (1) **grilla regular** con el mismo número aproximado de nodos
+  sobre la misma área (determinista); (2) **grafo aleatorio espacial**: mismos nodos y
+  posiciones, mismo número de aristas, elegidas al azar entre las de la triangulación de
+  Delaunay sobre un árbol generador aleatorio (plano y conexo), con $R = 30$ realizaciones.
+- **Alternativas:** Erdős–Rényi $G(n, m)$ (no espacial: sus aristas tendrían cualquier
+  longitud), o reconexión que preserve el grado (rompe la geometría).
+- **Por qué:** el enunciado sugiere "grilla regular, grafo aleatorio espacial". Los dos
+  conservan lo que toda red vial comparte (planaridad, aristas cortas, tamaño), así que las
+  diferencias con la red real se deben a su trazado.
+- **Fuente:** enunciado §3.3 ("frente a modelos nulos (grilla regular, grafo aleatorio
+  espacial)").
 
-### D9. Simulación de cortes
-- **Decisión:** se incluye. Se comparan cortes aleatorios (con varias repeticiones,
-  `seed=42`) frente a cortes dirigidos por betweenness, y se mide la eficiencia global y el
-  tamaño de la componente gigante.
-- **Alternativas:** dejarlo como trabajo futuro.
-- **Por qué:** se anunció en el Hito 1 y aporta a Rigor e Interpretación.
-- **Fuente:** decisión del equipo del 28/11/2026.
+### D9. Simulación de cortes (cerrada en el bloque B)
+- **Decisión:** se remueven **aristas** (cortes de vía), en orden aleatorio ($R = 30$, `seed =
+  42 + r`) o por betweenness de aristas descendente con orden **estático**. Se mide la
+  eficiencia global relativa a la red intacta (grafo dirigido, `length`, misma definición que
+  en `04`), estimada con una muestra fija de orígenes con error declarado, y el componente
+  fuertemente conexo gigante. Se repite por distrito.
+- **Alternativas:** remover nodos, o recalcular la betweenness tras cada corte (ataque
+  adaptativo).
+- **Por qué:** un corte de vía cierra tramos, no intersecciones completas. Recalcular la
+  betweenness costaría minutos por paso, así que el ataque estático es una cota conservadora
+  del adaptativo.
+- **Fuente:** enunciado (tema 3: "curvas de degradación del componente gigante y de la
+  eficiencia global… puntos únicos de falla"; §4: "medidas de dispersión sobre repeticiones").
 
 ### D10. Componentes desconectados: componente fuertemente conexo gigante
 - **Decisión:** `01` conserva el mayor componente débilmente conexo (`retain_all=False`) y
@@ -111,3 +149,24 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
   especiales y la red sigue respetando `oneway`.
 - **Fuente:** enunciado §3.1 ("tratamiento de componentes desconectados"). La fracción que
   se conserva queda en `pct.nodos_en_scc`.
+
+### D11. Qué es una vía arterial
+- **Decisión:** es arterial una arista cuyo `highway` (o alguno de sus tipos, si es una lista)
+  sea `motorway`, `trunk`, `primary` o `secondary`, o sus `*_link`. Un nodo es arterial si
+  toca una arista arterial.
+- **Alternativas:** incluir `tertiary`, o excluir `motorway` (la Vía Expresa).
+- **Por qué:** son las categorías de OSM para vías de jerarquía superior; `tertiary` ya
+  corresponde a vías colectoras. La Vía Expresa (`motorway`) es una vía rápida principal y
+  debe contar en el contraste.
+- **Fuente:** wiki de OSM (`Key:highway`) y tema 2 del enunciado ("comparación con las vías
+  declaradas como arteriales en el atributo highway").
+
+### D12. Exclusión del carril exclusivo del Metropolitano (`busway`)
+- **Decisión:** `02` excluye las aristas `highway=busway` antes de buscar componentes.
+- **Alternativas:** conservarlas, como hace OSMnx en la red `drive`.
+- **Por qué:** son el corredor exclusivo del Metropolitano (`access=no`): los vehículos
+  particulares no pueden usarlo. Con ellas, las rutas más cortas pasarían por el carril del
+  bus y la betweenness de la Vía Expresa quedaría distorsionada. Cambia levemente las cifras
+  del bloque A (`red.*_scc`, `pct.speed_imputada`).
+- **Fuente:** etiquetas `highway=busway` y `access=no` de esas aristas en OSM; tema 2
+  (corredores de tránsito vehicular). Conteo en `red.aristas_busway_excluidas`.

@@ -19,8 +19,8 @@ escribe a mano (ver `AGENTS.md` §9).
   <!-- CIFRA: red.nodos_sin_simplificar = 16926 -->: la simplificación elimina el 76.5 %
   <!-- CIFRA: pct.reduccion_nodos_simplify = 76.5 --> de los nodos, que eran puntos de
   geometría y no intersecciones.
-- **Grafo de análisis** (componente fuertemente conexo gigante): 3 884 nodos
-  <!-- CIFRA: red.nodos_scc = 3884 -->, el 97.8 % <!-- CIFRA: pct.nodos_en_scc = 97.8 --> de
+- **Grafo de análisis** (componente fuertemente conexo gigante): 3 871 nodos
+  <!-- CIFRA: red.nodos_scc = 3871 -->, el 97.4 % <!-- CIFRA: pct.nodos_en_scc = 97.4 --> de
   la red descargada.
 - **Calidad del dato:** al 24.1 % <!-- CIFRA: pct.sin_maxspeed = 24.1 --> de las aristas les
   falta `maxspeed`; su velocidad se imputa con la media observada por tipo de vía.
