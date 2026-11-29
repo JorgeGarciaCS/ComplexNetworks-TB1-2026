@@ -8,6 +8,7 @@ PR único `tf/hito2 → main`. Cada bloque se revisó en local antes de integrar
 | T1 | `feature/T1-area-ampliada` | `docs/agentes/revisiones/T1/ronda-2.md` · APROBADO | 2 | Jorge |
 | A (T2, T3) | `feature/A-datos` | `docs/agentes/revisiones/A/ronda-2.md` · APROBADO | 2 | Jorge |
 | B (T4–T8) | `feature/B-analisis` | `docs/agentes/revisiones/B/ronda-1.md` · APROBADO CON MENORES | 1 | Jose, Dayana (T8) |
+| C (T9, T10) | `feature/C-mapas-articulo` | `docs/agentes/revisiones/C/ronda-1.md` · APROBADO CON MENORES | 1 | Dayana (T9), los tres (T10) |
 
 ## Verificación
 - [ ] `python scripts/ejecutar_todo.py` en verde, en una máquina limpia
