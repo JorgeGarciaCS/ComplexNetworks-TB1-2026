@@ -5,6 +5,7 @@ PR único `tf/hito2 → main`. Cada bloque se revisó en local antes de integrar
 | Bloque (tareas) | Rama | Veredicto final | Rondas | Defiende |
 |---|---|---|---|---|
 | T0 | `feature/T0-organizacion` | Sin ronda: solo organización (ver `docs/agentes/tareas.md`) | 0 | Jose |
+| T1 | `feature/T1-area-ampliada` | `docs/agentes/revisiones/T1/ronda-2.md` · APROBADO | 2 | Jorge |
 
 ## Verificación
 - [ ] `python scripts/ejecutar_todo.py` en verde, en una máquina limpia
