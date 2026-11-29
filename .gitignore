@@ -7,7 +7,7 @@ __pycache__/
 data/*.geojson
 data/*.sqlite
 data/*.db
-data/cache/
+# data/cache/ se versiona: son las respuestas de Overpass usadas (01 se reproduce igual sin red)
 data.zip
 
 # Jupyter
