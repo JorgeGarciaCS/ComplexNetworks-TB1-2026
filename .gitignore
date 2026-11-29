@@ -3,9 +3,7 @@
 venv/
 __pycache__/
 
-# Datos
-data/*.graphml
-data/*.gpkg
+# Datos (los .graphml y .gpkg se versionan: el enunciado exige guardar el grafo)
 data/*.geojson
 data/*.sqlite
 data/*.db

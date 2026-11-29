@@ -1,0 +1,170 @@
+# AGENTS.md: Trabajo Final de Complex Networks (Hito 2)
+
+Fuente única de verdad para todos los agentes (Claude Code, Antigravity) y para el equipo.
+Si algo de aquí choca con otro archivo, manda este. Si choca con el enunciado del curso,
+manda el enunciado y se corrige este archivo.
+
+## 1. Qué es
+
+- **Curso:** Complex Networks (1ACC0202), UPC 2026-2. Profesor: Andrés Gibu.
+- **Entregable:** Trabajo Final opción 2, Hito 2 (EB1): artículo científico completo,
+  exposición y video de 10 min. Vence el **30/11/2026 a las 19:00 (Lima)**, con 2 intentos.
+- **Tema:** 2. Centralidad y corredores críticos de la red vial.
+- **Área:** Miraflores, San Isidro, Surquillo y Barranco (Lima), `network_type='drive'`,
+  EPSG:32718. El análisis se hace sobre la red conjunta **y** se comparan los cuatro distritos
+  entre sí.
+- **Pregunta de investigación:** ¿qué intersecciones y segmentos concentran el flujo
+  potencial y cuánto coinciden con las vías arteriales de OSM?
+- **Equipo y qué defiende cada uno:**
+  - Jorge: datos (área ampliada, descarga, calidad y faltantes).
+  - Jose Villanueva: centralidad (betweenness, métricas globales y locales, modelo nulo).
+  - Dayana Gomez: robustez y cartografía (simulación de cortes y mapas).
+  - Artículo y video: entre los tres; cada uno escribe y presenta su parte.
+- **Rúbrica:** Datos 15 % · Rigor de red 30 % · Cartografía 15 % · Interpretación 20 % ·
+  Reproducibilidad 10 % · Comunicación 10 %.
+
+## 2. Pipeline
+
+Cada notebook lee del disco lo que produjo el anterior y se ejecuta con el directorio de
+trabajo en `notebooks/`. Los notebooks son la fuente: los `scripts/generar_nb_fase*.py` son el
+histórico del Hito 1 y ya no se mantienen.
+
+| Notebook | Entrada | Salida | Qué hace |
+|---|---|---|---|
+| `01_descarga_osm` | Overpass (OSMnx) | `data/*_drive.graphml`, `.gpkg` | Descarga con `simplify=True` y registra la fecha, la consulta y las versiones |
+| `02_limpieza_y_proyeccion` | `*_drive.graphml` | `*_drive_proj.graphml` | Faltantes, imputación de `maxspeed` por `highway` y proyección a EPSG:32718 (falta añadir `travel_time`) |
+| `03_capas_poi` | `*_drive_proj.graphml` | `*_drive_poi.graphml` | Une los POI atractores al nodo más cercano (`poi_count`) |
+| `04_eda_metricas_globales` | `*_drive_poi.graphml` | figuras y cifras | Métricas globales normalizadas por km² |
+| `05_centralidades_corredores` | `*_drive_poi.graphml` | `*_drive_centralities.graphml` | Betweenness, closeness y PageRank, más el ranking de corredores |
+| `06_cartografia` | `*_drive_centralities.graphml` | `docs/img/*.png` | Mapas con escala, norte y leyenda |
+
+Los notebooks nuevos (modelo nulo, cortes, comparación entre distritos) van con el número
+siguiente y se añaden a esta tabla en el mismo PR. Cuando un notebook repite lógica, esa
+lógica pasa a `src/`.
+
+## 3. Restricciones no negociables
+
+Salen del enunciado. El juez las revisa una por una.
+
+1. El grafo tiene **≥ 3 000 nodos y ≥ 6 000 aristas**, y lo comprueba un `assert` en `01`.
+2. Todo cálculo de distancia, área o densidad se hace en **EPSG:32718**, nunca en grados.
+3. Se usa `simplify=True` y se explica su efecto sobre el número de nodos.
+4. Se reporta el **% de faltantes** en `maxspeed`, `lanes` y `name`, y cómo se trató.
+5. Las métricas que dependen de la escala se **normalizan** por km² o por número de nodos.
+6. Si la betweenness es aproximada, se declaran `k` y el error; si es exacta, se dice.
+7. La semilla es fija (`RANDOM_SEED = 42`) y se registran la fecha de descarga, la consulta
+   y las versiones de las bibliotecas.
+8. **Ninguna cifra se escribe a mano.** Todo número del artículo, del README o del guion sale
+   de `reports/cifras.json` y lleva al lado su ancla `<!-- CIFRA: clave = valor -->`.
+   `python scripts/check_cifras.py` falla si alguna no coincide. Ver §9.
+9. No se afirma nada sobre el **flujo vehicular real** (no hay datos de aforo). La
+   betweenness mide *flujo potencial* sobre caminos más cortos, no tráfico.
+10. Los mapas llevan **escala, norte y leyenda**.
+11. El anexo atribuye los datos a **OpenStreetMap y a sus contribuyentes**, en APA, e incluye
+    el hash del grafo usado (`data/MANIFEST.sha256`).
+
+## 4. Git
+
+Se trabaja **en local** y hay **un solo PR al final**.
+
+- **Rama de integración:** `tf/hito2`, creada desde `main`. Es lo único que se sube a GitHub,
+  al final.
+- **Una rama local por tarea:** `feature/T<n>-<slug>`, creada desde `tf/hito2`. `T<n>` es el
+  número de tarea de `docs/agentes/tareas.md`, que reemplaza a los issues.
+- **Ciclo de cada tarea** (sin push):
+  1. El implementador trabaja en `feature/T<n>-<slug>` y deja el árbol limpio, todo
+     commiteado, antes de pedir revisión.
+  2. Un humano ejecuta `/juez T<n> feature/T<n>-<slug>` en Antigravity. El juez commitea su
+     veredicto **en la misma rama**, en `docs/agentes/revisiones/T<n>/ronda-<k>.md`.
+  3. Si hay CAMBIOS, el implementador responde con la skill `responder-revision`. Hay
+     máximo 2 rondas.
+  4. Con APROBADO, un humano integra la rama: `git switch tf/hito2` y luego
+     `git merge --no-ff feature/T<n>-<slug>`.
+- **No se trabaja en paralelo en la misma carpeta.** El juez cambia de rama en el mismo
+  checkout, así que el implementador no toca nada mientras el juez revisa.
+- **PR final:** `git push -u origin tf/hito2` y se abre un único PR `tf/hito2 → main` con la
+  plantilla completa. La tabla de tareas y veredictos de la plantilla es la evidencia del uso
+  responsable de IA. Tras el merge se crea el tag `tf-v1`.
+- **Commits:** convencionales, en imperativo y en español:
+  `feat(centralidad): agrega betweenness por tiempo`. Los 3 integrantes deben tener commits
+  propios con su identidad de git real: cada uno commitea la parte que defiende.
+- `data/` se versiona: el enunciado exige guardar el grafo descargado.
+
+## 5. Roles
+
+| Rol | Quién | Hace | No hace |
+|---|---|---|---|
+| Orquestador | El equipo humano, con apoyo de Claude | Mantiene `docs/agentes/tareas.md` con criterios verificables y decide los empates tras 2 rondas | Implementar |
+| Implementador | Claude Code (`CLAUDE.md`) | Rama de la tarea, notebooks, texto y commits | Aprobarse, editar veredictos, integrar en `tf/hito2` |
+| Juez | Antigravity / Gemini (`.agents/`), lo ejecuta un humano | Revisa la rama de la tarea y commitea el veredicto | Implementar o corregir |
+| Equipo humano | Jorge, Jose y Dayana | Integra las ramas aprobadas, abre el PR final y defiende en la exposición | Integrar sin veredicto APROBADO |
+
+Nadie se aprueba a sí mismo, y lo que no trae evidencia (salida de celda, comando, cita del
+enunciado) no cuenta. Ningún agente simula el veredicto de otro.
+
+## 6. Definición de "hecho" del TF
+
+- [ ] Grafo ampliado (4 distritos) que cumple el tamaño mínimo, con métricas comparadas por
+      distrito.
+- [ ] Betweenness de nodos y de aristas, ponderada por **longitud** y por **tiempo de viaje**.
+- [ ] Ranking (tabla) de intersecciones y segmentos críticos (top 5 %) contrastado con el
+      `highway` arterial.
+- [ ] Métricas globales y locales: circuity, eficiencia global, clustering, closeness,
+      PageRank y diámetro.
+- [ ] Comparación contra un modelo nulo (grilla o grafo aleatorio espacial).
+- [ ] Simulación de cortes: aleatorios frente a dirigidos por centralidad, con su curva de
+      eficiencia o de componente gigante.
+- [ ] Artículo completo en `docs/articulo/`: resumen de 200 a 250 palabras, secciones 1–8 y
+      APA.
+- [ ] Al menos 3 mapas del área ampliada.
+- [ ] Guion, video de 10 min y exposición.
+- [ ] `python scripts/ejecutar_todo.py` termina sin error en una máquina limpia.
+- [ ] `python scripts/check_cifras.py` en verde.
+
+## 7. Comandos
+
+En Windows, `py` en lugar de `python` si no hay venv activo.
+
+```
+pip install -r requirements.txt
+python scripts/ejecutar_todo.py            # 01 → último; falla si alguno falla
+python scripts/ejecutar_todo.py --desde 02 # sin volver a descargar de Overpass
+python scripts/check_cifras.py             # anclas del texto contra reports/cifras.json
+python scripts/check_cifras.py --autoprueba
+```
+
+## 8. Estilo
+
+- Todo en español: texto, comentarios, nombres de cifras y commits.
+- Cada decisión metodológica no obvia se anota en `docs/decisiones.md`, que alimenta la
+  sección de metodología del artículo.
+- El uso de IA se declara en cada veredicto y en el PR final (sección "Uso de IA" de la
+  plantilla).
+- Las referencias se citan en APA 7. No se inventan referencias: si no se puede verificar, no
+  se cita.
+- La teoría se cita con la notación del curso (`docs/course-knowledge.md`): $N$, $L$,
+  $\langle k \rangle$, $C$, $d$.
+
+## 9. Cifras: registro y anclas
+
+1. **Registrar desde el notebook**, nunca a mano:
+   ```python
+   import sys; sys.path.insert(0, "..")
+   from src.cifras import registrar
+   registrar("red.nodos", G.number_of_nodes())
+   registrar("pct.sin_maxspeed", 100 * faltan, 1)
+   ```
+   Las claves se agrupan por prefijo: `red.`, `area.`, `pct.`, `corr.`, `error.`, `top.`,
+   `nulo.`, `cortes.`. Para un solo distrito se añade su sufijo:
+   `red.nodos.miraflores`.
+2. **Citar en el texto** con el número visible y el ancla al lado:
+   `El grafo tiene 7 412 intersecciones <!-- CIFRA: red.nodos = 7412 -->.`
+3. **Verificar** con `python scripts/check_cifras.py`. Recorre `docs/articulo/NN-*.md`,
+   `docs/guion*.md` y `README.md`.
+
+Reglas:
+
+- `reports/cifras.json` se versiona y **solo lo escribe `registrar()`**.
+- Si el check falla después de volver a correr los notebooks, se corrige el **texto**, no el
+  JSON.
+- `AGENTS.md` y `CLAUDE.md` no citan cifras de resultados, porque no están vigilados.
