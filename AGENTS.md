@@ -184,3 +184,8 @@ Reglas:
 - Si el check falla después de volver a correr los notebooks, se corrige el **texto**, no el
   JSON.
 - `AGENTS.md` y `CLAUDE.md` no citan cifras de resultados, porque no están vigilados.
+- **Qué es una cifra:** todo resultado medido o calculado, y los parámetros registrados ($R$,
+  $S$), además del hash, la fecha de los datos y las versiones (`datos.*`, `version.*`, que
+  registra `ejecutar_todo.py`). **No** son cifras los identificadores (EPSG:32718), los años
+  y páginas de las referencias, la numeración de secciones, figuras y tablas, ni las
+  constantes de método fijadas en `docs/decisiones.md` (umbrales top 1, 5 y 10 %, fracciones de corte simuladas, `seed = 42`, buffer de 500 m).

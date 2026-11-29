@@ -45,6 +45,8 @@
  "cortes.puentes_no_triviales": 2,
  "cortes.puentes_no_triviales_osm_bridge": 0,
  "cortes.puntos_articulacion": 146,
+ "datos.fecha_osm": "2026-11-29T18:38:47Z",
+ "datos.hash_grafo": "2dfc2a0c1b370898b0754cfd6960fc7466e7e3fd02d7910962010ac280c54874",
  "error.eficiencia_muestreo_cortes_pct": 0.39,
  "error.eficiencia_muestreo_nulo_pct": 0.43,
  "nulo.R": 30,
@@ -198,5 +200,13 @@
  "top.pct_nodos_poi_en_top5": 5.7,
  "top.pct_nodos_top_con_arista_top": 91.8,
  "top.poi_medio_resto": 0.09,
- "top.poi_medio_top5": 0.098
+ "top.poi_medio_top5": 0.098,
+ "version.geopandas": "1.2.0",
+ "version.matplotlib": "3.11.2",
+ "version.networkx": "3.7",
+ "version.numpy": "2.5.5",
+ "version.osmnx": "2.1.1",
+ "version.pandas": "3.1.1",
+ "version.rtree": "1.4.1",
+ "version.shapely": "2.2.0"
 }
