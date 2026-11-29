@@ -1,10 +1,8 @@
 # AGENTS.md: Trabajo Final de Complex Networks (Hito 2)
 
-Fuente única de verdad para todos los agentes (Claude Code, Antigravity) y para el equipo.
-Si algo de aquí choca con otro archivo, manda este. Si choca con el enunciado del curso,
-manda el enunciado y se corrige este archivo. El enunciado está en
-`docs/enunciado/Proyecto_Final_Redes_Complejas_OpenStreetMap.docx`, con una copia en texto en
-`docs/enunciado/enunciado.md` que los agentes leen primero; ante una duda, manda el `.docx`.
+Fuente única de verdad para agentes y equipo; si choca con otro archivo, manda este. Si choca
+con el enunciado (`docs/enunciado/enunciado.md`, copia en texto del `.docx` de la misma
+carpeta), manda el enunciado y se corrige este archivo.
 
 ## 1. Qué es
 
@@ -28,8 +26,8 @@ manda el enunciado y se corrige este archivo. El enunciado está en
 ## 2. Pipeline
 
 Cada notebook lee del disco lo que produjo el anterior y se ejecuta con el directorio de
-trabajo en `notebooks/`. Los notebooks son la fuente: los `scripts/generar_nb_fase*.py` son el
-histórico del Hito 1 y ya no se mantienen. Las rutas, los distritos, el CRS y la semilla
+trabajo en `notebooks/`. Los notebooks son la fuente (`scripts/generar_nb_fase*.py` es
+histórico del Hito 1). Las rutas, los distritos, el CRS y la semilla
 están en `src/config.py`. **Solo `01` consulta OSM**; los demás leen únicamente de `data/`.
 
 Archivos en `data/` con prefijo `lima4_`; tablas en `reports/`.
@@ -98,8 +96,8 @@ Se trabaja **en local** y hay **un solo PR al final**.
   plantilla completa. La tabla de tareas y veredictos de la plantilla es la evidencia del uso
   responsable de IA. Tras el merge se crea el tag `tf-v1`.
 - **Commits:** convencionales, en imperativo y en español:
-  `feat(centralidad): agrega betweenness por tiempo`. Los 3 integrantes deben tener commits
-  propios con su identidad de git real: cada uno commitea la parte que defiende.
+  `feat(centralidad): agrega betweenness por tiempo`. Del Hito 2 commitea solo Jose
+  (decisión del equipo, 29/11/2026); los tres defienden su parte en la exposición.
 - `data/` se versiona: el enunciado exige guardar el grafo descargado.
 
 ## 5. Roles

@@ -33,7 +33,7 @@ el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
 | T8 | Simulación de cortes y puntos de falla | Dayana | T4, T5 | Rigor, Interpretación | APROBADA (bloque B, con menores) |
 | T9 | Cartografía del área ampliada | Dayana | T4, T5, T6, T8 | Cartografía | APROBADA (bloque C, con menores) |
 | T10 | Artículo científico | Los tres | T2–T9 | Interpretación, Comunicación | APROBADA (bloque C, con menores) |
-| T11 | Reproducibilidad final y cierre técnico | Jorge | T1–T10 | Reproducibilidad | PENDIENTE |
+| T11 | Reproducibilidad final y cierre técnico | Jorge | T1–T10 | Reproducibilidad | HECHA (verificada en clon limpio, sin juez) |
 | T12 | Diapositivas, guion, video y entrega | Los tres | T10, T11 | Comunicación | PENDIENTE |
 
 ---
@@ -196,8 +196,8 @@ el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
       El enunciado pide un "notebook ejecutable de principio a fin" y penaliza el código que
       solo funciona en la máquina de un integrante. Si la descarga cambia los datos, se
       vuelven a correr los análisis.
-- [ ] Se verifica en Git que los 3 integrantes (Jorge, Jose y Dayana) tienen commits propios
-      con su identidad real en las partes que defienden.
+- [x] Autoría en Git: por decisión del equipo (29/11/2026), los commits del Hito 2 los hace
+      solo Jose; Jorge y Dayana defienden su parte en la exposición. Cierra H2 (T1, A) y H4 (B, C).
 
 ## T12. Diapositivas, guion, video y entrega
 - [ ] Diapositivas de exposición listas con los mapas en alta resolución, tablas clave y
