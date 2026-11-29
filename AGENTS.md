@@ -30,20 +30,23 @@ manda el enunciado y se corrige este archivo. El enunciado está en
 Cada notebook lee del disco lo que produjo el anterior y se ejecuta con el directorio de
 trabajo en `notebooks/`. Los notebooks son la fuente: los `scripts/generar_nb_fase*.py` son el
 histórico del Hito 1 y ya no se mantienen. Las rutas, los distritos, el CRS y la semilla
-están en `src/config.py`. **Solo `01` consulta OSM**; `02`–`06` leen únicamente de `data/`.
+están en `src/config.py`. **Solo `01` consulta OSM**; los demás leen únicamente de `data/`.
 
-| Notebook | Entrada | Salida | Qué hace |
+Archivos en `data/` con prefijo `lima4_`; tablas en `reports/`.
+
+| Notebook | Lee | Escribe | Qué hace |
 |---|---|---|---|
-| `01_descarga_osm` | Nominatim y Overpass | `data/lima4_drive.graphml`/`.gpkg`, `lima4_distritos.gpkg`, `lima4_pois.gpkg`, `metadata_descarga.json` | Descarga sobre la unión de los 4 distritos con `simplify=True` (y mide la red sin simplificar), aplica el `assert` de tamaño y registra la fecha, las consultas y las versiones |
-| `02_limpieza_y_proyeccion` | `lima4_drive.graphml`, `lima4_distritos.gpkg` | `lima4_drive_proj.graphml` | Proyección a EPSG:32718, `distrito` por join espacial, % de faltantes (total y por distrito), restricción al SCC gigante (D10), `speed_kph` y `travel_time` (D6) |
-| `03_capas_poi` | `lima4_drive_proj.graphml`, `lima4_pois.gpkg` | `lima4_drive_poi.graphml` | Proyecta los POI, los clasifica (salud, educación, comercio) y los une al nodo más cercano (`poi_count`) |
-| `04_eda_metricas_globales` | `lima4_drive_poi.graphml`, `lima4_distritos.gpkg` | cifras | Métricas globales normalizadas por km² |
-| `05_centralidades_corredores` | `lima4_drive_poi.graphml` | `lima4_drive_centralities.graphml` | Betweenness y closeness exactas, y nodos críticos (top 5 %) |
-| `06_cartografia` | `lima4_drive_centralities.graphml`, `lima4_distritos.gpkg` | `docs/img/*.png` | Mapas con límites distritales, escala, norte y leyenda |
+| `01_descarga_osm` | OSM | `drive.graphml`/`.gpkg`, `distritos.gpkg`, `pois.gpkg`, `metadata_descarga.json` | Descarga (unión de los 4 distritos, `simplify=True`), `assert` de tamaño, fecha, consultas y versiones |
+| `02_limpieza_y_proyeccion` | `drive.graphml`, `distritos.gpkg` | `drive_proj.graphml` | EPSG:32718, `distrito`, faltantes, sin `busway` (D12), SCC gigante (D10), `travel_time` (D6) |
+| `03_capas_poi` | `drive_proj`, `pois.gpkg` | `drive_poi.graphml` | POI por categoría y `poi_count` |
+| `04_eda_metricas_globales` | `drive_poi`, `distritos.gpkg` | `tabla_distritos.csv` | Métricas globales y locales por distrito (T5) |
+| `05_centralidades_corredores` | `drive_poi` | `drive_centralities.graphml`, `top5_*.csv` | Betweenness exacta de nodos y aristas por longitud y tiempo, ranking y contrastes (T4, T6) |
+| `06_cartografia` | `drive_centralities`, `distritos.gpkg` | `docs/img/mapa*.png` | Mapas con escala, norte y leyenda |
+| `07_modelo_nulo` | `drive_poi`, `distritos.gpkg` | `modelo_nulo.csv` | Grilla y grafo aleatorio espacial (T7) |
+| `08_cortes` | `drive_centralities` | `curvas_cortes.csv`, `puentes.csv`, `resiliencia_distritos.csv` | Cortes aleatorios y dirigidos, puentes (T8) |
 
-Los notebooks nuevos (modelo nulo, cortes, comparación entre distritos) van con el número
-siguiente y se añaden a esta tabla en el mismo PR. Cuando un notebook repite lógica, esa
-lógica pasa a `src/`.
+Un notebook nuevo va con el número siguiente y se añade a esta tabla. Cuando un notebook
+repite lógica, esa lógica pasa a `src/` (`config.py`, `cifras.py`, `redes.py`).
 
 ## 3. Restricciones no negociables
 
