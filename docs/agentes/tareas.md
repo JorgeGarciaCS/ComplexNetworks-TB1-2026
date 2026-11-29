@@ -24,8 +24,8 @@ el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
 |---|---|---|---|---|---|
 | T0 | Organización multiagente y flujo local | Jose | — | Reproducibilidad | APROBADA (sin ronda de juez, ver T0) |
 | T1 | Área ampliada (4 distritos) y respaldo offline | Jorge | T0 | Datos | APROBADA (ronda 2) |
-| T2 | Cifras ancladas e informe del Hito 1 | Jorge | T1 | Reproducibilidad | EN REVISIÓN (bloque A) |
-| T3 | Calidad de datos, POIs y trazabilidad | Jorge | T1 | Datos | EN REVISIÓN (bloque A) |
+| T2 | Cifras ancladas e informe del Hito 1 | Jorge | T1 | Reproducibilidad | APROBADA (bloque A, ronda 2) |
+| T3 | Calidad de datos, POIs y trazabilidad | Jorge | T1 | Datos | APROBADA (bloque A, ronda 2) |
 | T4 | Betweenness por longitud y por tiempo | Jose | T1, T3 | Rigor | PENDIENTE |
 | T5 | Métricas globales y locales por distrito | Jose | T1, T3 | Rigor | PENDIENTE |
 | T6 | Ranking y contraste de corredores críticos | Jose | T4 | Interpretación | PENDIENTE |
