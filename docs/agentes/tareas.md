@@ -5,7 +5,7 @@ Reemplaza a los issues de GitHub. Cada tarea se hace en una rama local
 un humano cuando está APROBADA. Los criterios deben poder verificarse con un comando o una
 salida concreta.
 
-Los criterios se verificaron contra el enunciado (`Proyecto_Final_Redes_Complejas_OpenStreetMap.docx`)
+Los criterios se verificaron contra el enunciado (`docs/enunciado/enunciado.md`)
 el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
 
 **Estados:** PENDIENTE · EN CURSO · EN REVISIÓN · APROBADA (integrada en `tf/hito2`).

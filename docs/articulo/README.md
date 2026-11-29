@@ -1,6 +1,6 @@
 # Artículo científico (Hito 2)
 
-Sigue la plantilla del Anexo del enunciado (`Proyecto_Final_Redes_Complejas_OpenStreetMap.docx`).
+Sigue la plantilla del Anexo del enunciado (`docs/enunciado/enunciado.md`).
 Hay un archivo por bloque, en orden:
 
 | Archivo | Contenido |

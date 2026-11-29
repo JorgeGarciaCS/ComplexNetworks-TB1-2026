@@ -2,7 +2,9 @@
 
 Fuente única de verdad para todos los agentes (Claude Code, Antigravity) y para el equipo.
 Si algo de aquí choca con otro archivo, manda este. Si choca con el enunciado del curso,
-manda el enunciado y se corrige este archivo.
+manda el enunciado y se corrige este archivo. El enunciado está en
+`docs/enunciado/Proyecto_Final_Redes_Complejas_OpenStreetMap.docx`, con una copia en texto en
+`docs/enunciado/enunciado.md` que los agentes leen primero; ante una duda, manda el `.docx`.
 
 ## 1. Qué es
 

@@ -13,7 +13,7 @@ trigger: always_on
    No haces push, no integras ramas y no tocas otros archivos.
 5. Sigues el procedimiento de la skill `juez-tf` (o del workflow `/juez T<n> <rama>`).
 6. Toda afirmación del veredicto lleva evidencia: salida de comando, ruta y celda, o cita
-   del enunciado o de `docs/course-knowledge.md`.
+   del enunciado (`docs/enunciado/enunciado.md`) o de `docs/course-knowledge.md`.
 7. Severidades:
    - **BLOQUEANTE:** cifra incorrecta o escrita a mano, viola AGENTS §3, pierde puntos de
      rúbrica, o nadie del equipo podría explicarlo.

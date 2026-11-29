@@ -47,5 +47,6 @@ Entrada: tarea `T<n>`, rama `<rama>` (`feature/T<n>-<slug>`) y ronda `<k>` (1 o 
       afirma nada sobre aforos reales.
 - [ ] Los mapas nuevos tienen escala, norte y leyenda, y están en EPSG:32718.
 - [ ] Las decisiones metodológicas nuevas están en `docs/decisiones.md`.
-- [ ] Cada criterio de la rúbrica que la tarea mueve está cubierto, con su peso.
+- [ ] Cada criterio de la rúbrica que la tarea mueve está cubierto, con su peso y su
+      descripción (tabla "Criterios de evaluación" de `docs/enunciado/enunciado.md`).
 - [ ] Un integrante podría explicarlo en 2–3 frases. Si no, es BLOQUEANTE.

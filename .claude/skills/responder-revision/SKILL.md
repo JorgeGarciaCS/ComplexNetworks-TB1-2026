@@ -19,7 +19,7 @@ Entrada: tarea `T<n>` y ronda `<k>`. El juez ya commiteó el veredicto en la ram
      correr lo afectado: `python scripts/ejecutar_todo.py --desde <NN>` y
      `python scripts/check_cifras.py`.
    - **REBATO:** solo con evidencia reproducible: la salida de una celda o un comando, una
-     cita del enunciado o una cita de `docs/course-knowledge.md`. **Ningún BLOQUEANTE se
+     cita de `docs/enunciado/enunciado.md` o de `docs/course-knowledge.md`. **Ningún BLOQUEANTE se
      rebate sin evidencia reproducible.**
 4. Escribe `docs/agentes/revisiones/T<n>/respuesta-<k>.md`:
 
