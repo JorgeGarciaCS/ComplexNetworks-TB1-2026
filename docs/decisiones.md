@@ -50,6 +50,11 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
   corredores. Pero el grado de una intersección es el número de intersecciones vecinas, el
   clustering de networkx no está definido para multigrafos dirigidos, y los modelos nulos no
   tienen sentidos de circulación.
+- **Eficiencia global sobre el `MultiDiGraph`** (`src/redes.py`, la misma en `04` y `08`):
+  $E = \frac{1}{N(N-1)}\sum_{i \neq j} 1/d_{ij}$ (Latora y Marchiori), con $d_{ij}$ la distancia
+  dirigida más corta en metros, usando entre aristas paralelas la de menor `length`; un par
+  sin ruta aporta 0. Se reporta $E/E_{ideal}$, con $E_{ideal}$ calculada con distancias
+  euclidianas sobre los mismos pares.
 - **Fuente:** enunciado §3.2 ("dirigido o no dirigido; justificación respecto de oneway").
 
 ### D4. Pesos: longitud y tiempo de viaje
@@ -85,8 +90,11 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
   salen de los propios datos de OSM del área y mantienen la jerarquía vial. Se conserva el
   100 % de las aristas.
 - **Detalles:** una arista tiene velocidad *observada* solo si OSMnx puede leer un número de
-  su `maxspeed` (parser `ox.routing._clean_maxspeed`). Textos como `maxspeed='none'` (los
-  `busway` del Metropolitano) cuentan como imputados. Las listas de `highway` se ordenan
+  su `maxspeed` (parser `ox.routing._clean_maxspeed`); un texto no numérico cuenta como
+  imputado. En la descarga, los únicos así eran los `busway` del Metropolitano
+  (`maxspeed='none'`), que D12 excluye antes de imputar, así que el parser queda como garantía.
+  `pct.sin_maxspeed` y `pct.speed_imputada` difieren porque se miden sobre grafos distintos
+  (descargado frente a análisis). Las listas de `highway` se ordenan
   antes de imputar, porque su orden tras la simplificación cambia entre ejecuciones y la
   imputación agrupa por el primer tipo (veredicto A ronda 1, H1).
 - **Fuente:** documentación de `ox.routing.add_edge_speeds` (osmnx 2.1.1). La etiqueta
