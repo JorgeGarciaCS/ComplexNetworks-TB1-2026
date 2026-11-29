@@ -1,5 +1,12 @@
 # Hito 1: Trabajo Parcial (EA1) - Complex Networks 2026-2
 
+> **Documento histórico (Hito 1, superado por el Trabajo Final).** Se conserva tal como se
+> entregó, salvo esta nota, la marca junto al conteo de nodos y las rutas de los mapas, que
+> ahora apuntan a sus copias originales en `img/hito1/`. Sus cifras se escribieron a mano y
+> no están verificadas; en particular, **"~2500 nodos" es incorrecto**: no coincide con el
+> notebook del Hito 1. El Trabajo Final amplió el área a cuatro distritos, y sus cifras
+> vigentes salen de `reports/cifras.json` (ver `README.md` y `docs/articulo/`).
+
 **Equipo:** Dayana Gomez, Jose Villanueva, Jorge
 **Tema Seleccionado:** 2. Centralidad y corredores críticos de la red vial
 **Área de Estudio:** Distrito de Miraflores, Lima Metropolitana, Perú
@@ -34,7 +41,7 @@ Para una comparación justa con otras ciudades, las métricas fueron normalizada
 - **Conectividad:** Se validó que más del 90% del sistema pertenece al Componente Gigante (Strongly Connected Component).
 
 ### 3.4 Métricas Específicas del Tema: Centralidad
-El análisis de corredores críticos se basa en la métrica de **Betweenness Centrality (Intermediación)**. Dado que la red consta de ~2500 nodos, la complejidad de $O(NM)$ no fue un cuello de botella prohibitivo, lo que nos permitió realizar un cálculo analítico **exacto**, descartando la estimación por muestreo heurístico ($k$) y reduciendo el error estadístico a cero. Como factor de ponderación de ruta más corta se usó la distancia física real de la arista (`weight='length'`). 
+El análisis de corredores críticos se basa en la métrica de **Betweenness Centrality (Intermediación)**. Dado que la red consta de ~2500 nodos *(cifra incorrecta; ver la nota inicial)*, la complejidad de $O(NM)$ no fue un cuello de botella prohibitivo, lo que nos permitió realizar un cálculo analítico **exacto**, descartando la estimación por muestreo heurístico ($k$) y reduciendo el error estadístico a cero. Como factor de ponderación de ruta más corta se usó la distancia física real de la arista (`weight='length'`). 
 
 ---
 
@@ -45,14 +52,14 @@ Se generaron los mapas con herramientas estandarizadas, asegurando que todos pos
 ### Mapa 1: Morfología y Corredores Críticos
 El primer mapa clasifica los nodos de la red, resaltando en rojo el **Top 5%** con mayor intermediación. Estos conforman los principales ejes estructurantes de Miraflores.
 
-![Mapa Morfología y Nodos Críticos](img/mapa1_morfologia_critica.png)
+![Mapa Morfología y Nodos Críticos](img/hito1/mapa1_morfologia_critica.png)
 
 ### Mapa 2: Gradiente de Intermediación (Heatmap)
 Usando una rampa de color continua (*inferno*), se constata cómo los flujos teóricos, si cada intersección enviara rutas más cortas al resto, convergen en grandes troncales, coincidiendo usualmente con avenidas como Pardo o Larco.
 
-![Mapa Heatmap de Betweenness](img/mapa2_heatmap_betweenness.png)
+![Mapa Heatmap de Betweenness](img/hito1/mapa2_heatmap_betweenness.png)
 
 ### Mapa 3: Integración de Densidad de POIs
 La visualización sobrepone el atributo extraído, demostrando que los nodos de alta densidad (color azul y de mayor tamaño) están distribuidos de manera heterogénea en la ciudad, a menudo jalando la carga vehicular hacia ciertas sub-áreas comerciales o de servicios.
 
-![Mapa de POIs](img/mapa3_poi_integration.png)
+![Mapa de POIs](img/hito1/mapa3_poi_integration.png)
