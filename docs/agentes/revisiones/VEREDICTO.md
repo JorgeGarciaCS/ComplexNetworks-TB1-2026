@@ -1,11 +1,11 @@
-# Veredicto: T<n> · Ronda <k>
-- Juez: <agente/modelo> · Rama: `feature/T<n>-<slug>` @ `<commit>` · Fecha: AAAA-MM-DD
-- Ejecutado por: <integrante>
-- Decisión: APROBADO | CAMBIOS
+# Veredicto: <bloque> · Ronda <k>
+- Juez: <agente/modelo> · Rama: `feature/<bloque>-<slug>` @ `<commit>` · Fecha: AAAA-MM-DD
+- Pedido por: <integrante>
+- Decisión: APROBADO | APROBADO CON MENORES | CAMBIOS
 
 ## Verificación
 ```
-<salida recortada de ejecutar_todo.py>
+<salida de verificar_sin_ejecutar.py>
 <salida de check_cifras.py>
 ```
 

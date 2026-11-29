@@ -72,17 +72,23 @@ Se trabaja **en local** y hay **un solo PR al final**.
 
 - **Rama de integración:** `tf/hito2`, creada desde `main`. Es lo único que se sube a GitHub,
   al final.
-- **Una rama local por tarea:** `feature/T<n>-<slug>`, creada desde `tf/hito2`. `T<n>` es el
-  número de tarea de `docs/agentes/tareas.md`, que reemplaza a los issues.
-- **Ciclo de cada tarea** (sin push):
-  1. El implementador trabaja en `feature/T<n>-<slug>` y deja el árbol limpio, todo
-     commiteado, antes de pedir revisión.
-  2. Un humano ejecuta `/juez T<n> feature/T<n>-<slug>` en Antigravity. El juez commitea su
-     veredicto **en la misma rama**, en `docs/agentes/revisiones/T<n>/ronda-<k>.md`.
-  3. Si hay CAMBIOS, el implementador responde con la skill `responder-revision`. Hay
-     máximo 2 rondas.
-  4. Con APROBADO, un humano integra la rama: `git switch tf/hito2` y luego
-     `git merge --no-ff feature/T<n>-<slug>`.
+- **Una rama local por bloque de tareas:** `feature/<bloque>-<slug>`, creada desde
+  `tf/hito2`. Los bloques (`A` datos, `B` análisis, `C` mapas y artículo) y sus tareas están
+  en `docs/agentes/tareas.md`, que reemplaza a los issues. T1 se revisó sola.
+- **Ciclo de cada bloque** (sin push):
+  1. El implementador trabaja en la rama del bloque, ejecuta los notebooks afectados y
+     commitea todo **con las salidas de los notebooks**, que son la evidencia del juez.
+  2. Un humano ejecuta `/juez <bloque> feature/<bloque>-<slug>` en Antigravity. El juez **no
+     ejecuta notebooks**: verifica con `scripts/verificar_sin_ejecutar.py` y
+     `scripts/check_cifras.py`, lee las salidas commiteadas y commitea su veredicto **en la
+     misma rama**, en `docs/agentes/revisiones/<bloque>/ronda-<k>.md`.
+  3. **Una ronda por bloque.** Si hay BLOQUEANTES, el implementador responde con la skill
+     `responder-revision` y la ronda 2 revisa solo esos hallazgos. Si solo hay MENORES
+     (APROBADO CON MENORES), el implementador los corrige y no hay otra ronda.
+  4. Con APROBADO, o con los menores corregidos, un humano integra la rama:
+     `git switch tf/hito2` y luego `git merge --no-ff feature/<bloque>-<slug>`.
+- **Corrida completa:** como el juez no ejecuta, un humano corre `ejecutar_todo.py` desde `01`
+  una vez antes de entregar (T11).
 - **No se trabaja en paralelo en la misma carpeta.** El juez cambia de rama en el mismo
   checkout, así que el implementador no toca nada mientras el juez revisa.
 - **PR final:** `git push -u origin tf/hito2` y se abre un único PR `tf/hito2 → main` con la
@@ -97,10 +103,10 @@ Se trabaja **en local** y hay **un solo PR al final**.
 
 | Rol | Quién | Hace | No hace |
 |---|---|---|---|
-| Orquestador | El equipo humano, con apoyo de Claude | Mantiene `docs/agentes/tareas.md` con criterios verificables y decide los empates tras 2 rondas | Implementar |
-| Implementador | Claude Code (`CLAUDE.md`) | Rama de la tarea, notebooks, texto y commits | Aprobarse, editar veredictos, integrar en `tf/hito2` |
-| Juez | Antigravity / Gemini (`.agents/`), lo ejecuta un humano | Revisa la rama de la tarea y commitea el veredicto | Implementar o corregir |
-| Equipo humano | Jorge, Jose y Dayana | Integra las ramas aprobadas, abre el PR final y defiende en la exposición | Integrar sin veredicto APROBADO |
+| Orquestador | El equipo humano, con apoyo de Claude | Mantiene `docs/agentes/tareas.md` con criterios verificables y decide los empates tras la ronda 2 | Implementar |
+| Implementador | Claude Code (`CLAUDE.md`) | Rama del bloque, notebooks ejecutados, texto y commits | Aprobarse, editar veredictos, integrar en `tf/hito2` |
+| Juez | Antigravity / Gemini (`.agents/`), lo invoca un humano | Revisa la rama del bloque sin ejecutar notebooks y commitea el veredicto | Implementar o corregir |
+| Equipo humano | Jorge, Jose y Dayana | Integra las ramas aprobadas, hace la corrida completa final, abre el PR y defiende en la exposición | Integrar con un BLOQUEANTE abierto |
 
 Nadie se aprueba a sí mismo, y lo que no trae evidencia (salida de celda, comando, cita del
 enunciado) no cuenta. Ningún agente simula el veredicto de otro.
@@ -137,6 +143,7 @@ python scripts/ejecutar_todo.py            # 01 → último; falla si alguno fal
 python scripts/ejecutar_todo.py --desde 02 # sin consultar OSM: usa los datos de data/
 python scripts/check_cifras.py             # anclas del texto contra reports/cifras.json
 python scripts/check_cifras.py --autoprueba
+python scripts/verificar_sin_ejecutar.py   # para el juez: notebooks ejecutados y hashes, sin kernel
 ```
 
 ## 8. Estilo

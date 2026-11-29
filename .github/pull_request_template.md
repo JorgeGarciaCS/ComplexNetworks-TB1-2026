@@ -1,8 +1,8 @@
 ## Trabajo Final, Hito 2 (EB1)
-PR único `tf/hito2 → main`. Cada tarea se revisó en local antes de integrarse, salvo las excepciones indicadas en la tabla.
+PR único `tf/hito2 → main`. Cada bloque se revisó en local antes de integrarse (una ronda por bloque; la segunda solo si hubo BLOQUEANTES), salvo las excepciones indicadas en la tabla.
 
 ## Tareas y veredictos
-| Tarea | Rama | Veredicto final | Rondas | Defiende |
+| Bloque (tareas) | Rama | Veredicto final | Rondas | Defiende |
 |---|---|---|---|---|
 | T0 | `feature/T0-organizacion` | Sin ronda: solo organización (ver `docs/agentes/tareas.md`) | 0 | Jose |
 

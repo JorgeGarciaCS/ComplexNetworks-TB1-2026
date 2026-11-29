@@ -1,9 +1,19 @@
 # Tareas del TF (Hito 2)
 
-Reemplaza a los issues de GitHub. Cada tarea se hace en una rama local
-`feature/T<n>-<slug>` desde `tf/hito2`. La revisa el juez (`/juez T<n> <rama>`) y la integra
-un humano cuando está APROBADA. Los criterios deben poder verificarse con un comando o una
-salida concreta.
+Reemplaza a los issues de GitHub. Las tareas se agrupan en **bloques**: cada bloque se hace en
+una rama local `feature/<bloque>-<slug>` desde `tf/hito2`, lo revisa el juez en **una ronda**
+(`/juez <bloque> <rama>`, sin ejecutar notebooks) y lo integra un humano. La ronda 2 solo
+existe si hubo BLOQUEANTES. Los criterios deben poder verificarse con un comando o una salida
+concreta.
+
+| Bloque | Tareas | Rama sugerida | Juez |
+|---|---|---|---|
+| T0 | T0 | `feature/T0-organizacion` | Sin ronda (solo organización) |
+| T1 | T1 | `feature/T1-area-ampliada` | Ronda individual (antes de los bloques) |
+| A | T2, T3 | `feature/A-datos` | 1 ronda |
+| B | T4, T5, T6, T7, T8 | `feature/B-analisis` | 1 ronda |
+| C | T9, T10 | `feature/C-mapas-articulo` | 1 ronda |
+| — | T11, T12 | `tf/hito2` | Sin juez: los verifica el equipo (corrida completa desde `01`, entrega) |
 
 Los criterios se verificaron contra el enunciado (`docs/enunciado/enunciado.md`)
 el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
