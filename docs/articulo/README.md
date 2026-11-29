@@ -1,10 +1,14 @@
 # Artículo científico (Hito 2)
 
-Un archivo por sección, en orden: `00-resumen.md` … `09-anexo.md`.
+Sigue la plantilla del Anexo del enunciado (`Proyecto_Final_Redes_Complejas_OpenStreetMap.docx`).
+Hay un archivo por bloque, en orden:
 
-- **Estructura provisional:** ajustarla a la plantilla del enunciado
-  (`Proyecto_Final_Redes_Complejas_OpenStreetMap.docx`) en cuanto se tenga en el repo.
-- El resumen tiene entre 200 y 250 palabras. Las referencias van en APA 7.
-- Toda cifra lleva su ancla `<!-- CIFRA: clave = valor -->` (ver `AGENTS.md` §9).
-- `09-anexo.md` incluye la atribución a OpenStreetMap y sus contribuyentes, la consulta, la
-  fecha de descarga, las versiones y el hash de `data/MANIFEST.sha256`.
+| Archivo | Contenido |
+|---|---|
+| `00-titulo-y-resumen.md` | Título, autores, resumen (200–250 palabras) y 3–5 palabras clave |
+| `01-introduccion.md` … `06-conclusiones.md` | Secciones 1 a 6 |
+| `07-referencias.md` | APA 7, con la atribución obligatoria a OpenStreetMap y sus contribuyentes |
+| `08-anexos.md` | Consulta exacta, fecha, versiones y hash del grafo |
+
+Toda cifra lleva su ancla de cifra (ver `AGENTS.md` §9); `python scripts/check_cifras.py`
+revisa los archivos `NN-*.md` de esta carpeta.
