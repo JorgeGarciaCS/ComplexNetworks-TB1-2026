@@ -69,8 +69,14 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
 - **Por qué:** las velocidades del diccionario no tenían fuente; las de `add_edge_speeds`
   salen de los propios datos de OSM del área y mantienen la jerarquía vial. Se conserva el
   100 % de las aristas.
-- **Fuente:** documentación de `ox.routing.add_edge_speeds` (osmnx 2.1.1). El % de faltantes
-  y de velocidad imputada se registra en `pct.sin_*` y `pct.speed_imputada`.
+- **Detalles:** una arista tiene velocidad *observada* solo si OSMnx puede leer un número de
+  su `maxspeed` (parser `ox.routing._clean_maxspeed`). Textos como `maxspeed='none'` (los
+  `busway` del Metropolitano) cuentan como imputados. Las listas de `highway` se ordenan
+  antes de imputar, porque su orden tras la simplificación cambia entre ejecuciones y la
+  imputación agrupa por el primer tipo (veredicto A ronda 1, H1).
+- **Fuente:** documentación de `ox.routing.add_edge_speeds` (osmnx 2.1.1). La etiqueta
+  ausente se registra en `pct.sin_*` (grafo descargado) y la velocidad imputada en
+  `pct.speed_imputada` (grafo de análisis).
 
 ### D7. Umbral de "corredor crítico"
 - **Decisión:** el top 5 % de nodos y de aristas por betweenness.
