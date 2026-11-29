@@ -1,0 +1,19 @@
+{
+ "area.km2": 26.52,
+ "area.km2.barranco": 2.81,
+ "area.km2.miraflores": 9.45,
+ "area.km2.san_isidro": 9.69,
+ "area.km2.surquillo": 4.58,
+ "red.aristas": 8082,
+ "red.aristas.barranco": 750,
+ "red.aristas.miraflores": 2724,
+ "red.aristas.san_isidro": 2738,
+ "red.aristas.surquillo": 1870,
+ "red.aristas_sin_simplificar": 23012,
+ "red.nodos": 4015,
+ "red.nodos.barranco": 411,
+ "red.nodos.miraflores": 1367,
+ "red.nodos.san_isidro": 1390,
+ "red.nodos.surquillo": 847,
+ "red.nodos_sin_simplificar": 16926
+}

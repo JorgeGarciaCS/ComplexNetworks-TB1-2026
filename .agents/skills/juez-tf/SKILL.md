@@ -17,7 +17,9 @@ Entrada: tarea `T<n>`, rama `<rama>` (`feature/T<n>-<slug>`) y ronda `<k>` (1 o 
    Si `git status` muestra cambios sin commitear, **detente** y avisa: el implementador debe
    commitear antes.
 2. Lee la tarea `T<n>` y sus criterios en `docs/agentes/tareas.md`.
-3. Verifica. Copia la salida recortada en el veredicto:
+3. Verifica con el entorno de uv activo (`.venv\Scripts\activate`; si no existe,
+   `uv venv --python 3.13 .venv` y `uv pip install -r requirements.txt`). Copia la salida
+   recortada en el veredicto:
    ```
    python scripts/ejecutar_todo.py
    python scripts/check_cifras.py

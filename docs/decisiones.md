@@ -13,8 +13,21 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
 - **Alternativas:** Miraflores + San Isidro + Surquillo, o Miraflores + Barranco + Surquillo.
 - **Por qué:** Miraflores solo no llega al tamaño mínimo. Con 4 distritos se supera con
   margen y se pueden contrastar tramas distintas (financiera, residencial, mixta).
-- **Fuente:** enunciado (≥ 3 000 nodos, ≥ 6 000 aristas) y decisión del equipo del
-  28/11/2026. Lo verifica el `assert` en `01`.
+- **Fuente:** enunciado (≥ 3 000 nodos, ≥ 6 000 aristas, máximo recomendado 60 000 nodos) y
+  decisión del equipo del 28/11/2026. **Confirmado (T1):** el `assert` de `01` pasa. Las
+  cifras están en `reports/cifras.json` (`red.nodos`, `red.aristas`, `*.<distrito>`).
+- **Cómo se descarga:** una sola consulta sobre la unión de los 4 polígonos (no distrito por
+  distrito), para no cortar las vías en las fronteras internas. Cada nodo recibe su
+  `distrito` por join espacial en EPSG:32718; los pocos que caen fuera de todo polígono
+  toman el más cercano. Las aristas cuentan en el distrito de su nodo de origen.
+
+### D1b. Simplificación en dos pasos
+- **Decisión:** `graph_from_polygon(..., simplify=False)` y después `ox.simplify_graph(G)`.
+- **Alternativas:** `simplify=True` directamente.
+- **Por qué:** el resultado es el mismo que `simplify=True`, como pide el enunciado, pero así
+  se puede registrar el conteo antes y después (`red.*_sin_simplificar`) y explicar el
+  efecto de la simplificación.
+- **Fuente:** enunciado ("usar simplify=True y explicar el efecto…").
 
 ### D2. `network_type='drive'`
 - **Decisión:** red vehicular.

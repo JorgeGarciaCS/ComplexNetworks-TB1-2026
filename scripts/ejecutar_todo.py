@@ -23,8 +23,15 @@ DATA = RAIZ / "data"
 
 
 def escribir_manifest() -> None:
+    """Hash de los datos crudos que produce 01 (el "hash del grafo utilizado" del Anexo 8).
+
+    Los .graphml derivados no entran: se regeneran en cada corrida.
+    """
+    sys.path.insert(0, str(RAIZ))
+    from src.config import DISTRITOS_GPKG, GRAFO_CRUDO, GRAFO_CRUDO_GPKG, POIS_GPKG
+
     lineas = []
-    for ruta in sorted([*DATA.glob("*.graphml"), *DATA.glob("*.gpkg")]):
+    for ruta in (GRAFO_CRUDO, GRAFO_CRUDO_GPKG, DISTRITOS_GPKG, POIS_GPKG):
         h = hashlib.sha256(ruta.read_bytes()).hexdigest()
         lineas.append(f"{h}  {ruta.name}")
     (DATA / "MANIFEST.sha256").write_text("\n".join(lineas) + "\n", encoding="utf-8")
