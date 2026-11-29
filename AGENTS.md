@@ -41,9 +41,9 @@ Archivos en `data/` con prefijo `lima4_`; tablas en `reports/`.
 | `03_capas_poi` | `drive_proj`, `pois.gpkg` | `drive_poi.graphml` | POI por categoría y `poi_count` |
 | `04_eda_metricas_globales` | `drive_poi`, `distritos.gpkg` | `tabla_distritos.csv` | Métricas globales y locales por distrito (T5) |
 | `05_centralidades_corredores` | `drive_poi` | `drive_centralities.graphml`, `top5_*.csv` | Betweenness exacta de nodos y aristas por longitud y tiempo, ranking y contrastes (T4, T6) |
-| `06_cartografia` | `drive_centralities`, `distritos.gpkg` | `docs/img/mapa*.png` | Mapas con escala, norte y leyenda |
 | `07_modelo_nulo` | `drive_poi`, `distritos.gpkg` | `modelo_nulo.csv` | Grilla y grafo aleatorio espacial (T7) |
 | `08_cortes` | `drive_centralities` | `curvas_cortes.csv`, `puentes.csv`, `resiliencia_distritos.csv` | Cortes aleatorios y dirigidos, puentes (T8) |
+| `09_cartografia` | `drive_centralities`, `distritos.gpkg`, `pois.gpkg`, `reports/*.csv` | `docs/img/mapa1`–`mapa4` | 4 mapas con escala, norte y leyenda (T9) |
 
 Un notebook nuevo va con el número siguiente y se añade a esta tabla. Cuando un notebook
 repite lógica, esa lógica pasa a `src/` (`config.py`, `cifras.py`, `redes.py`).
