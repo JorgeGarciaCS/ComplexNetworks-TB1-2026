@@ -1,0 +1,660 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Corredores críticos de la red vial: Miraflores, San Isidro, Surquillo y Barranco</title>
+<style>
+@page { size: A4; margin: 2cm 2cm 2.2cm 2cm; }
+body { font-family: 'Cambria', 'Georgia', serif; font-size: 10.5pt; line-height: 1.45;
+       color: #111; max-width: 17cm; margin: auto; }
+h1 { font-size: 15pt; margin-top: 1.4em; } h2 { font-size: 12.5pt; margin-top: 1.1em; }
+h1:first-of-type { font-size: 17pt; text-align: center; margin-top: 0; }
+p, li { text-align: justify; }
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 0.6em 0;
+        page-break-inside: avoid; }
+th, td { border: 1px solid #999; padding: 3px 5px; } th { background: #eee; }
+img { max-width: 100%; display: block; margin: 0.8em auto 0.2em; page-break-inside: avoid; }
+code { font-size: 8.8pt; background: #f3f3f3; padding: 0 2px; overflow-wrap: anywhere; }
+.seccion { page-break-before: auto; }
+.junto { break-inside: avoid; page-break-inside: avoid; }
+</style>
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head><body><div class="seccion"><div class="junto"><h1>Corredores críticos de flujo potencial en la red vial de Miraflores, San Isidro, Surquillo y Barranco (Lima): centralidad de intermediación, modelos nulos y cortes de vía con OpenStreetMap</h1><p><strong>Autores:</strong> Dayana Gomez, Jose Villanueva y Jorge. Universidad Peruana de Ciencias Aplicadas
+(UPC), Escuela de Ciencias de la Computación. Curso Complex Networks (1ACC0202), periodo
+2026-2.</p></div><div class="junto"><h2>Resumen</h2><p>¿Qué intersecciones y segmentos concentran el flujo potencial de la red vial de cuatro
+distritos contiguos de Lima, y cuánto coinciden con las vías que OpenStreetMap (OSM) declara
+arteriales? Construimos con OSMnx la red vehicular de Miraflores, San Isidro, Surquillo y
+Barranco como un solo grafo dirigido y ponderado de 26.52 km²:
+3 973 intersecciones y 8 053 segmentos, proyectado a un CRS métrico e integrado con 349 puntos de
+interés. Calculamos de forma exacta la betweenness de nodos y de
+aristas por longitud y por tiempo de viaje, métricas globales y locales por distrito, una
+comparación con dos modelos nulos espaciales y una simulación de cortes de vía. Ambos rankings
+de betweenness coinciden en lo grueso (Spearman 0.811),
+pero solo comparten una parte de sus segmentos críticos. El 80.7 % de los segmentos críticos por longitud son
+arteriales, frente al 27.1 % de la red, y
+el eje de la avenida Angamos con la Vía Expresa y Tomás Marsano concentra las intersecciones de
+mayor intermediación. La red es más eficiente y menos agrupada que un grafo aleatorio espacial
+equivalente. Retirar el 10.7 % de los segmentos
+de mayor betweenness reduce la eficiencia global a la mitad, frente al 15.3 % en fallas aleatorias; Barranco es el
+distrito más vulnerable. La red no tiene puntos únicos de falla grandes, pero su desempeño
+depende de pocos corredores arteriales. Estos resultados describen flujo potencial, no tráfico
+observado.</p></div><p><strong>Palabras clave:</strong> redes complejas; grafos espaciales; centralidad de intermediación;
+OpenStreetMap; resiliencia vial.</p></div><div class="seccion"><div class="junto"><h1>1. Introducción</h1><p>Lima Metropolitana concentra viajes residenciales, laborales y comerciales en una trama vial
+que creció por agregación de urbanizaciones con trazados distintos. En los distritos del
+centro-sur de la ciudad, como Miraflores, San Isidro, Surquillo y Barranco, conviven el centro
+financiero de San Isidro, el eje comercial y turístico de Miraflores, la trama densa y mixta de
+Surquillo y el tejido histórico de Barranco, cruzados por vías rápidas como la Vía Expresa
+(Paseo de la República) y limitados al oeste por el acantilado de la Costa Verde. Identificar
+qué tramos de esa red sostienen la conectividad del conjunto importa para priorizar el
+mantenimiento, planificar desvíos ante obras o accidentes y evaluar la vulnerabilidad del
+sistema.</p></div><p>Una inspección visual del mapa no basta para responder esa pregunta: una avenida ancha no es
+necesariamente la más utilizada en las rutas posibles, y una calle secundaria puede ser
+imprescindible si conecta dos zonas. La teoría de redes complejas ofrece un marco cuantitativo.
+Representada como grafo, la red vial permite medir cuántas rutas más cortas pasan por cada
+intersección o segmento (centralidad de intermediación o <em>betweenness</em>), qué tan eficiente es
+el conjunto y cómo se degrada cuando se cortan vías. A diferencia de las redes abstractas que
+estudian los modelos de mundo pequeño (Watts y Strogatz, 1998) o libres de escala (Barabási y
+Albert, 1999), la red vial es un <strong>grafo espacial</strong> y casi planar: sus nodos tienen posición,
+sus aristas tienen longitud y su grado está acotado por la geometría (Barthélemy, 2011). Esas
+restricciones condicionan qué propiedades de mundo pequeño, de percolación y de resiliencia
+pueden esperarse de ella (Albert et al., 2000).</p><p>El caso es relevante por tres razones. Los cuatro distritos forman un área continua, así que
+las rutas cruzan libremente sus límites administrativos; tienen morfologías contrastantes,
+lo que permite comparar; y los datos abiertos de OpenStreetMap (OSM) permiten construir la red
+de forma reproducible, aunque con atributos incompletos que hay que tratar explícitamente.</p><p><strong>Objetivo general.</strong> Identificar los corredores críticos de la red vial vehicular de
+Miraflores, San Isidro, Surquillo y Barranco mediante centralidad de intermediación, y evaluar
+su coincidencia con la jerarquía vial declarada en OSM y su papel en la resiliencia de la red.</p><div class="junto"><p><strong>Objetivos específicos.</strong></p><ol>
+<li>Construir y limpiar el grafo dirigido y ponderado de la red vehicular de los cuatro
+   distritos a partir de OSM, con su calidad de datos documentada.</li>
+<li>Calcular la betweenness exacta de intersecciones y segmentos por longitud y por tiempo de
+   viaje, y contrastar ambos rankings.</li>
+<li>Comparar los corredores críticos con las vías arteriales de OSM y con la ubicación de
+   equipamientos que atraen viajes.</li>
+<li>Caracterizar la red y cada distrito con métricas globales y locales, y contrastarlas con
+   modelos nulos espaciales.</li>
+<li>Medir la resiliencia de la red ante cortes aleatorios y dirigidos, e identificar sus puntos
+   únicos de falla.</li>
+</ol></div></div><div class="seccion"><div class="junto"><h1>2. Marco teórico</h1><h2>2.1 La red vial como grafo</h2><p>Una red vial se representa como un grafo dirigido y ponderado \(G = (V, E)\), en el que los nodos
+\(V\) son intersecciones y finales de vía, y las aristas \(E\) son segmentos de calle entre ellos.
+En la representación <em>primal</em> (Porta et al., 2006) cada arista conserva atributos geométricos
+y semánticos: longitud, tipo de vía (<code>highway</code>), sentido (<code>oneway</code>), velocidad máxima y tiempo
+de viaje. Con \(N = |V|\) nodos y \(L = |E|\) aristas, el grado \(k_i\) de un nodo es el número de
+segmentos que llegan a él, y \(P(k)\) es la distribución de grados (Newman, 2010; Barabási, 2016).</p></div><div class="junto"><h2>2.2 Particularidades de las redes espaciales</h2><p>Las redes viales son redes espaciales: la posición de los nodos y el costo de las aristas
+restringen la topología (Barthélemy, 2011). Tres consecuencias guían este trabajo:</p></div><ul>
+<li><strong>Casi planaridad.</strong> Las calles se cruzan en intersecciones; salvo puentes y pasos a
+  desnivel, el grafo se dibuja sin cruces de aristas. Eso limita el grado medio y produce
+  muchas caras (manzanas).</li>
+<li><strong>Costo de las aristas.</strong> Una arista larga es costosa de construir y de recorrer, por eso
+  casi todas conectan nodos cercanos, y las distancias de red se comparan con las euclidianas
+  (circuity, eficiencia relativa).</li>
+<li><strong>Ausencia de hubs.</strong> El grado está acotado por la geometría: una intersección rara vez une
+  más de cuatro o cinco calles. A diferencia de las redes libres de escala (Barabási y Albert,
+  1999), \(P(k)\) no tiene cola pesada, y la importancia de un nodo no está en su grado, sino en
+  su posición en las rutas.</li>
+</ul><div class="junto"><h2>2.3 Centralidades</h2><ul>
+<li><strong>Intermediación (betweenness).</strong> Para un nodo \(v\), \(C_B(v) = \sum_{s \neq v \neq t} \sigma_{st}(v)/\sigma_{st}\), donde \(\sigma_{st}\) es el número de caminos más cortos entre \(s\)
+  y \(t\), y \(\sigma_{st}(v)\) el número de ellos que pasa por \(v\) (Freeman, 1977). La versión de
+  aristas cuenta los caminos que usan cada segmento. Se calcula con el algoritmo de Brandes
+  (2001). En una red vial mide <strong>flujo potencial</strong>: cuánto se usaría un elemento si cada
+  intersección enviara un viaje a cada otra por la ruta más corta (Crucitti et al., 2006). No
+  equivale a tráfico observado, que depende de la demanda real.</li>
+<li><strong>Cercanía (closeness).</strong> Inversa de la distancia media de un nodo al resto: alta en los
+  nodos desde los que todo queda cerca.</li>
+<li><strong>PageRank.</strong> Probabilidad estacionaria de un caminante aleatorio que sigue las aristas
+  dirigidas; en una red vial refleja la accesibilidad por los sentidos de circulación.</li>
+<li><strong>Centralidad de grado.</strong> \(k_i/(N-1)\), la más local.</li>
+</ul></div><div class="junto"><h2>2.4 Eficiencia, circuity y modelos nulos</h2><p>La <strong>eficiencia global</strong> de Latora y Marchiori (2001), \(E = \frac{1}{N(N-1)}\sum_{i \neq j} 1/d_{ij}\), promedia la inversa de las distancias de red y sigue definida cuando hay pares sin
+ruta, que aportan cero. En redes espaciales conviene normalizarla por la eficiencia de una red
+ideal de líneas rectas, \(E_{ideal}\), calculada con distancias euclidianas. Así se obtiene una
+<strong>eficiencia relativa</strong> \(E/E_{ideal}\) entre 0 y 1 (Crucitti et al., 2006). La <strong>circuity</strong>
+compara distancias de red y euclidianas: por segmento (cuánto se curva cada tramo) o por ruta
+(cuánto se desvía el recorrido completo) (Boeing, 2017).</p></div><p>Para saber qué rasgos se deben al trazado concreto, la red se compara con <strong>modelos nulos</strong>
+del mismo tamaño: una grilla regular (el damero ideal) y un grafo aleatorio espacial que
+conserva la posición de los nodos y la planaridad. El coeficiente de <strong>clustering</strong> (fracción
+de vecinos de un nodo que también son vecinos entre sí) separa ambos casos: es nulo en la
+grilla, que no tiene triángulos, y alto en una triangulación.</p><div class="junto"><h2>2.5 Resiliencia</h2><p>La robustez de una red se estudia retirando elementos al azar (fallas) o por orden de
+importancia (ataques) y midiendo cómo caen el componente gigante y la eficiencia (Albert et
+al., 2000). Las redes con hubs son robustas a fallas y frágiles a ataques; en redes espaciales
+sin hubs, la fragilidad se concentra en los corredores de alta intermediación. Un <strong>puente</strong>,
+en teoría de grafos, es una arista cuya remoción desconecta la red: un punto único de falla.</p></div><div class="junto"><h2>2.6 Trabajos previos</h2><p>Porta et al. (2006) y Crucitti et al. (2006) establecieron el análisis primal de calles
+urbanas y mostraron que la betweenness separa las vías estructurantes del tejido local en
+ciudades con morfologías distintas. Boeing (2017) desarrolló OSMnx, que permite construir
+redes viales comparables desde OSM y calcular sobre ellas métricas como la circuity y la
+densidad de intersecciones. Este trabajo aplica ese marco a un área de Lima, añadiendo la
+ponderación por tiempo de viaje, el contraste explícito con la jerarquía de OSM y la
+simulación de cortes.</p></div></div><div class="seccion"><div class="junto"><h1>3. Metodología</h1><p>El pipeline está en ocho notebooks (<code>notebooks/01</code>–<code>05</code> y <code>07</code>–<code>09</code>; la cartografía pasó de <code>06</code> a <code>09</code> porque usa los resultados de <code>08</code>). Cada uno lee de disco lo que produjo
+el anterior, y todas las cifras de este artículo salen de <code>reports/cifras.json</code>, que escriben
+los notebooks. Las decisiones metodológicas, con sus alternativas, están en
+<code>docs/decisiones.md</code> (D1–D12).</p></div><div class="junto"><h2>3.1 Datos</h2><p><strong>Área de estudio.</strong> Miraflores, San Isidro, Surquillo y Barranco, cuatro distritos contiguos
+del centro-sur de Lima que suman 26.52 km²: San Isidro 9.69 km², Miraflores 9.45 km²,
+Surquillo 4.58 km² y Barranco 2.81 km². Se eligieron porque, juntos, superan el tamaño mínimo
+que exige el estudio, forman una trama continua y tienen morfologías contrastantes (D1).</p></div><p><strong>Consulta a OSM.</strong> Los límites distritales se obtuvieron con <code>ox.geocode_to_gdf</code> (Nominatim) y
+la red con <code>ox.graph_from_polygon</code> sobre la <strong>unión</strong> de los cuatro polígonos, con
+<code>network_type='drive'</code>, para no cortar las vías que cruzan las fronteras internas. El tipo
+<code>drive</code> corresponde a un estudio de corredores de tránsito vehicular, cuyas rutas dependen de
+los sentidos de circulación (D2). Los datos son de OpenStreetMap (OpenStreetMap contributors,
+2026) y tienen fecha 2026-11-29T18:38:47Z (marca <code>timestamp_osm_base</code> de Overpass)
+y se procesaron con OSMnx 2.1.1. La consulta exacta está
+en el Anexo 8.</p><p><strong>Grafo obtenido.</strong> Con <code>simplify=True</code>, el grafo tiene 3 973 nodos
+y 8 053 aristas. La simplificación fusiona los nodos que solo
+describen la geometría de una calle: la misma consulta sin simplificar tenía 16 926 nodos, así que se eliminó el 76.5 % de los nodos y el 65.0 % de las aristas (D1b).</p><p><strong>Valores faltantes.</strong> Al 24.1 % de las aristas les falta
+<code>maxspeed</code>, al 31.9 % <code>lanes</code> y al 5.2 % <code>name</code>. La completitud varía mucho por distrito: Surquillo
+carece de <code>maxspeed</code> en el 47.9 % de sus
+aristas, frente al 13.0 % de San Isidro.</p><p><strong>Capa complementaria.</strong> Se descargaron 349 puntos de interés que
+atraen viajes: 197 de educación (colegios y
+universidades), 89 de salud (hospitales y clínicas) y 63
+de comercio mayor (centros comerciales y supermercados).</p><div class="junto"><p><strong>Limpieza y normalización.</strong></p><ul>
+<li><strong>Proyección.</strong> Todo se proyecta a EPSG:32718 (UTM 18S, metros) antes de calcular
+  distancias, áreas o densidades.</li>
+<li><strong>Carril exclusivo del Metropolitano.</strong> Se excluyeron 37 aristas <code>busway</code> (<code>access=no</code>), que OSMnx incluye en la red
+  <code>drive</code> pero no pueden usar los autos (D12).</li>
+<li><strong>Componentes desconectados.</strong> OSMnx conserva el mayor componente débilmente conexo. Como
+  el grafo es dirigido, el análisis se restringe al componente <strong>fuertemente</strong> conexo gigante,
+  para que todo par de nodos tenga ruta de ida y vuelta: 3 871 nodos (el 97.4 %) y 7 864
+  aristas (D10). Los nodos excluidos son, sobre todo,
+  tramos de sentido único en el borde del área.</li>
+<li><strong>Velocidades.</strong> La velocidad de las aristas sin <code>maxspeed</code> numérico se imputa con la media
+  observada de su tipo de vía (<code>ox.add_edge_speeds</code>), lo que afecta al 23.9 % de las aristas del grafo de análisis. El tiempo de
+  viaje es longitud entre velocidad. <code>lanes</code> y <code>name</code> no se imputan, porque ningún cálculo los
+  usa (D6).</li>
+</ul></div><div class="junto"><h2>3.2 Construcción de la red</h2><ul>
+<li><strong>Nodos y aristas.</strong> Un nodo es una intersección o un final de vía; una arista es un
+  segmento de calle entre dos nodos, en un sentido de circulación. Una calle de doble sentido
+  aporta dos aristas.</li>
+<li><strong>Dirigido o no dirigido.</strong> Lo que depende de rutas (betweenness, closeness, eficiencia,
+  diámetro, PageRank y cortes) se calcula en el <code>MultiDiGraph</code> <strong>dirigido</strong>, que respeta
+  <code>oneway</code>: un sentido único cambia la ruta más corta y, con ella, los corredores. El grado,
+  \(P(k)\), el clustering, los puentes y la comparación con los modelos nulos usan el <strong>grafo
+  simple no dirigido</strong>, en el que el grado es el número de intersecciones vecinas (D3).</li>
+<li><strong>Ponderación.</strong> Cada análisis de rutas se hace con dos pesos: <code>length</code> (ruta más corta en
+  metros) y <code>travel_time</code> (ruta más rápida en segundos). El primero refleja la geometría; el
+  segundo, la jerarquía vial, porque las avenidas permiten más velocidad (D4).</li>
+<li><strong>Integración espacial.</strong> Cada nodo recibe su distrito por join espacial con los polígonos
+  en EPSG:32718. Cada POI, con centroide calculado ya en metros, se asocia a la intersección
+  más cercana (<code>poi_count</code>).</li>
+</ul></div><div class="junto"><h2>3.3 Análisis y métricas</h2><ul>
+<li><strong>Métricas globales</strong>, para la red conjunta y para el subgrafo de cada distrito: nodos,
+  aristas, grado medio, densidad de intersecciones (nodos con más de una calle, por km²),
+  longitud y densidad vial (km de calle por km²), circuity de segmento, eficiencia relativa
+  \(E/E_{ideal}\) exacta sobre todos los pares, diámetro en metros y en número de aristas, y
+  componentes.</li>
+<li><strong>Métricas locales:</strong> \(P(k)\), clustering, centralidad de grado, closeness por longitud y
+  PageRank, calculadas en la red conjunta y promediadas por distrito.</li>
+<li><strong>Betweenness exacta</strong> de nodos y de aristas, por longitud y por tiempo, sin muestreo
+  (D5). Los rankings se comparan con la correlación de Spearman y con el índice de Jaccard de
+  sus conjuntos más altos.</li>
+<li><strong>Corredores críticos:</strong> el 5 % de nodos y de aristas con mayor betweenness por longitud
+  (D7), contrastado con las vías arteriales de OSM (<code>motorway</code>, <code>trunk</code>, <code>primary</code>,
+  <code>secondary</code> y sus enlaces; D11), con los POI y con umbrales de 1 % y 10 % como análisis de
+  sensibilidad.</li>
+<li><strong>Modelos nulos (D8):</strong> una grilla regular con el mismo número aproximado de nodos sobre la
+  misma área, y un grafo aleatorio espacial con los mismos nodos, en las mismas posiciones y
+  con el mismo número de aristas, elegidas al azar entre las de la triangulación de Delaunay
+  de esos puntos sobre un árbol generador aleatorio. Se generaron 30 realizaciones. La eficiencia y las distancias se estiman desde 500 orígenes fijos; el error de esa estimación frente al cálculo exacto es
+  del 0.43 %.</li>
+<li><strong>Cortes de vía (D9):</strong> se retiran segmentos en orden aleatorio (30 repeticiones) o por betweenness descendente (ataque estático, calculado una
+  vez sobre la red intacta), hasta el 50 % de las aristas. En
+  cada paso se miden la eficiencia relativa a la red intacta, estimada desde 500 orígenes con un error del 0.39 %, y el tamaño del componente
+  fuertemente conexo gigante. Se repite en cada distrito y se buscan puentes y puntos de
+  articulación en el grafo no dirigido.</li>
+</ul></div><div class="junto"><h2>3.4 Herramientas</h2><p>Python 3 con OSMnx 2.1.1, NetworkX 3.7 (Hagberg et al., 2008), GeoPandas 1.2.0, Shapely 2.2.0,
+NumPy 2.5.5, SciPy (SciPy developers, s. f.), Matplotlib
+3.11.2 y Rtree 1.4.1.
+Las distancias entre todos los pares se calculan con <code>scipy.sparse.csgraph.dijkstra</code>.</p></div><p><strong>Reproducibilidad.</strong> Los notebooks están versionados en Git, la semilla es fija (<code>seed = 42</code>),
+el entorno está en <code>requirements.txt</code> y se gestiona con uv, y el grafo, los polígonos y los POI
+descargados se guardan en <code>data/</code> con su hash SHA-256. <code>scripts/ejecutar_todo.py</code> ejecuta el
+pipeline de principio a fin, y <code>scripts/check_cifras.py</code> comprueba que cada cifra del texto
+coincida con la que calculó el código.</p></div><div class="seccion"><div class="junto"><h1>4. Resultados</h1><h2>4.1 Estructura global de la red y comparación entre distritos</h2><p>La red de análisis tiene 3 871 nodos y 532.3 km de calles, con una densidad de 141.5 intersecciones por km² y 20.07 km de calle por km². Su grado medio es 3.24
+y el grado máximo, 6: como se espera en una red espacial, no hay
+hubs. La Figura 1 muestra que \(P(k)\) se concentra en las intersecciones de tres calles, el
+60.5 %, y de cuatro, el 31.6 %. Solo el 3.5 % de
+los nodos son calles sin salida.</p></div><div class="junto"><p><img alt="Figura 1. Distribución de grado de la red vial" src="../img/fig_distribucion_grado.png"/></p><p><em>Figura 1.</em> Distribución de grado \(P(k)\) en el grafo simple no dirigido. Fuente: elaboración
+propia con datos de OSM.</p></div><p>La eficiencia relativa de la red conjunta es 0.709:
+las rutas más cortas, respetando los sentidos de circulación, conservan algo más de dos tercios
+de la eficiencia de una red ideal de líneas rectas. Los segmentos son casi rectos (circuity de
+segmento 1.019), y la ruta más larga entre dos
+intersecciones mide 10 581 m y atraviesa 108 aristas. El clustering medio es bajo, 0.0461, propio de una trama de manzanas cuadrangulares en la que
+casi no hay triángulos.</p><p>La Tabla 1 compara los distritos (el Mapa 3, en la sección 4.4, lo resume en coropletas junto
+con su resiliencia). Cada métrica se calcula en el subgrafo del
+distrito, así que incluye un efecto de borde, pero la comparación es válida porque todas están
+normalizadas por área o por número de nodos.</p><div class="junto"><p><em>Tabla 1.</em> Métricas por distrito (subgrafo de cada distrito).</p><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Miraflores</th>
+<th>San Isidro</th>
+<th>Surquillo</th>
+<th>Barranco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nodos descargados</td>
+<td>1 373</td>
+<td>1 353</td>
+<td>846</td>
+<td>401</td>
+</tr>
+<tr>
+<td>Grado medio \(\langle k \rangle\)</td>
+<td>3.31</td>
+<td>3.17</td>
+<td>3.05</td>
+<td>3.08</td>
+</tr>
+<tr>
+<td>Intersecciones por km²</td>
+<td>135.8</td>
+<td>131.2</td>
+<td>171.7</td>
+<td>109.6</td>
+</tr>
+<tr>
+<td>km de calle por km²</td>
+<td>19.53</td>
+<td>18.06</td>
+<td>21.68</td>
+<td>14.52</td>
+</tr>
+<tr>
+<td>Eficiencia relativa</td>
+<td>0.684</td>
+<td>0.664</td>
+<td>0.646</td>
+<td>0.62</td>
+</tr>
+<tr>
+<td>Diámetro (m)</td>
+<td>8 719</td>
+<td>7 639</td>
+<td>6 306</td>
+<td>3 369</td>
+</tr>
+<tr>
+<td>Clustering medio</td>
+<td>0.0535</td>
+<td>0.0522</td>
+<td>0.0281</td>
+<td>0.0392</td>
+</tr>
+<tr>
+<td>Aristas sin <code>maxspeed</code> (%)</td>
+<td>18.1</td>
+<td>13.0</td>
+<td>47.9</td>
+<td>26.9</td>
+</tr>
+</tbody>
+</table></div><p>Fuente: elaboración propia con datos de OSM (<code>reports/tabla_distritos.csv</code>).</p><p>Surquillo tiene la trama más densa, 171.7 intersecciones por km², de manzanas pequeñas y con el
+menor clustering. Barranco es el menos denso y el menos eficiente: su red, limitada por el
+acantilado y la quebrada de Armendáriz, alcanza una eficiencia relativa de solo 0.62. Miraflores es el más eficiente, con
+0.684, y el de mayor closeness media
+(2.171 en Barranco frente a 3.08 en Miraflores, en unidades de
+\(10^{-4}\,\text{m}^{-1}\)): ocupa el centro del área y tiene todo más cerca.</p><div class="junto"><h2>4.2 Corredores críticos</h2><p>La betweenness por longitud y por tiempo ordena la red de forma parecida: la correlación de
+Spearman es 0.811 en los nodos y 0.81 en las aristas. Pero en el extremo superior, que es
+lo que define un corredor crítico, los conjuntos difieren: el 5 % de aristas más altas por
+longitud y por tiempo solo comparte un índice de Jaccard de 0.298. El Mapa 1 lo muestra. Por longitud, el flujo
+potencial se reparte entre muchas avenidas paralelas; por tiempo, se concentra en las vías
+rápidas: la Vía Expresa, la avenida Tomás Marsano, la avenida Andrés Aramburú y la avenida
+Angamos Este, que son las calles con más longitud en el top 5 % por tiempo.</p></div><div class="junto"><p><img alt="Mapa 1. Corredores de flujo potencial" src="../img/mapa1_corredores_aristas.png"/></p><p><em>Mapa 1.</em> Betweenness de aristas por longitud (izquierda) y por tiempo de viaje (derecha); se
+dibuja la quinta parte de las aristas con mayor valor. EPSG:32718. Fuente: elaboración propia con datos
+de OSM.</p></div><p>Con el umbral del 5 % hay 194 intersecciones críticas y
+394 segmentos críticos. Las intersecciones se
+concentran en Miraflores, con 91, y en Surquillo,
+con 62; San Isidro tiene 33 y Barranco solo 8. Las de mayor intermediación por longitud, en orden,
+están sobre el eje de la avenida Angamos:</p><div class="junto"><p><em>Tabla 2.</em> Intersecciones con mayor betweenness por longitud (ranking completo en
+<code>reports/top5_nodos.csv</code>).</p><table>
+<thead>
+<tr>
+<th>Intersección</th>
+<th>Distrito</th>
+<th>Tipo de vía</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Av. Angamos Este y Av. Tomás Marsano</td>
+<td>Surquillo</td>
+<td><code>primary</code></td>
+</tr>
+<tr>
+<td>Av. Angamos Este, Av. Angamos Oeste y Av. Arequipa</td>
+<td>Miraflores</td>
+<td><code>primary</code>/<code>secondary</code></td>
+</tr>
+<tr>
+<td>Av. Angamos Este y Av. Paseo de la República (Vía Expresa)</td>
+<td>Miraflores</td>
+<td><code>primary</code></td>
+</tr>
+<tr>
+<td>Av. Angamos Este y Av. Paseo de la República (Vía Expresa)</td>
+<td>Surquillo</td>
+<td><code>primary</code></td>
+</tr>
+<tr>
+<td>Av. Paseo de la República y Av. Ricardo Palma</td>
+<td>Miraflores</td>
+<td><code>primary</code>/<code>secondary</code></td>
+</tr>
+</tbody>
+</table></div><p><strong>Contraste con la jerarquía de OSM.</strong> El Mapa 2 superpone los segmentos críticos con las vías
+arteriales. El 80.7 % de los segmentos críticos
+por longitud son arteriales, frente al 27.1 %
+de la red: la betweenness recupera en buena medida la jerarquía declarada. Por tiempo, la
+proporción sube al 94.7 %, porque las
+velocidades más altas de las arteriales atraen las rutas más rápidas. Para los nodos, el 89.2 % de las intersecciones críticas toca una arteria,
+frente al 42.9 % de todas. El resto, en
+naranja en el Mapa 2, son calles colectoras o residenciales que funcionan como corredores sin
+estar clasificadas como tales: por ejemplo, la calle Berlín y la avenida 28 de Julio en
+Miraflores, o las avenidas Juan de Arona y Enrique Canaval y Moreyra en San Isidro.</p><div class="junto"><p><img alt="Mapa 2. Segmentos críticos frente a vías arteriales" src="../img/mapa2_arteriales_vs_criticos.png"/></p><p><em>Mapa 2.</em> Segmentos críticos (top 5 % por longitud) arteriales y no arteriales, sobre las vías
+arteriales de OSM. EPSG:32718. Fuente: elaboración propia con datos de OSM.</p></div><p>El resultado es estable frente al umbral: el porcentaje arterial del top es 79.7 % con el 1 % y 74.3 % con el 10 %. La coincidencia entre longitud y
+tiempo sí depende del umbral: el Jaccard de aristas crece de 0.162 en el 1 % a 0.434 en el 10 %.</p><p><strong>Intersecciones frente a segmentos.</strong> La betweenness de un nodo y la mayor de sus aristas están
+casi perfectamente correlacionadas (Spearman 0.989),
+y el 91.8 % de las intersecciones críticas
+toca un segmento crítico. Lo inverso no se cumple: solo el 55.8 % de los segmentos críticos tiene un extremo
+crítico. Hay tramos largos de corredor, sin cruces importantes, cuyos extremos son
+intersecciones ordinarias.</p><p><strong>Equipamientos.</strong> Los POI no explican la intermediación: la correlación entre betweenness y
+<code>poi_count</code> es prácticamente nula (Spearman 0.002), y
+solo el 5.7 % de los nodos con un POI está en el
+top. Las intersecciones críticas tienen en promedio 0.098 POI,
+frente a 0.09 en el resto.</p><div class="junto"><h2>4.3 Comparación con los modelos nulos</h2><p><em>Tabla 3.</em> Red real frente a los modelos nulos (grafos simples no dirigidos, peso <code>length</code>).
+Grafo aleatorio espacial: media ± desviación estándar en 30 realizaciones.</p><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Red real</th>
+<th>Grilla regular</th>
+<th>Aleatorio espacial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grado medio</td>
+<td>3.24</td>
+<td>3.94</td>
+<td>3.24 (igual por construcción)</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>0.0461</td>
+<td>0.0</td>
+<td>0.1849 ± 0.0049</td>
+</tr>
+<tr>
+<td>Eficiencia relativa</td>
+<td>0.8099</td>
+<td>0.8005</td>
+<td>0.7516 ± 0.005</td>
+</tr>
+<tr>
+<td>Circuity de rutas</td>
+<td>1.217</td>
+<td>1.273</td>
+<td>1.291 ± 0.009</td>
+</tr>
+<tr>
+<td>Distancia media (m)</td>
+<td>3 372</td>
+<td>3 411</td>
+<td>3 573 ± 25.9</td>
+</tr>
+<tr>
+<td>Diámetro observado (m)</td>
+<td>9 875</td>
+<td>9 885</td>
+<td>11 563 ± 1 777.9</td>
+</tr>
+</tbody>
+</table></div><p>Fuente: elaboración propia (<code>reports/modelo_nulo.csv</code>).</p><p>La red real es <strong>más eficiente</strong> que el grafo aleatorio espacial con los mismos nodos y el mismo
+número de aristas, y sus rutas se desvían menos (circuity de rutas 1.217 frente a 1.291). Su clustering es cuatro veces
+menor: un grafo aleatorio planar está lleno de triángulos y la trama de manzanas casi no los
+tiene. Frente a la grilla, la red real alcanza una eficiencia algo mayor con menos aristas por
+nodo: las avenidas que cortan la trama en diagonal, como Del Ejército, Roca y Boloña o Santa
+Cruz en Miraflores, acortan rutas que en un damero perfecto exigirían recorrer dos lados de un
+rectángulo.</p><div class="junto"><h2>4.4 Resiliencia ante cortes de vía</h2><p>La Figura 2 muestra cómo cae la eficiencia al retirar segmentos. Retirar el 5 % de las aristas
+de mayor betweenness deja la eficiencia en 0.747 de
+la original, frente a 0.869 si se retiran al azar;
+con el 10 %, queda en 0.539 frente a 0.7. La eficiencia cae a la mitad con el 10.7 % de las aristas en el ataque dirigido y con el 15.3 % ± 0.6 %
+en las fallas aleatorias. Las 30 repeticiones
+llegan a ese umbral. El componente fuertemente conexo gigante sigue el mismo patrón, con una
+caída más brusca en el ataque. A partir de una cuarta parte de aristas retiradas las dos curvas
+convergen: la red ya está fragmentada, sea cual sea el orden.</p></div><div class="junto"><p><img alt="Figura 2. Degradación ante cortes de vía" src="../img/fig_curvas_cortes.png"/></p><p><em>Figura 2.</em> Eficiencia global relativa y tamaño del componente fuertemente conexo gigante según
+la fracción de aristas retiradas: fallas aleatorias (media ± 1 desviación estándar) y ataque
+dirigido por betweenness. Fuente: elaboración propia.</p></div><div class="junto"><p><em>Tabla 4.</em> Resiliencia por distrito (subgrafo de cada distrito).</p><table>
+<thead>
+<tr>
+<th>Distrito</th>
+<th>% de aristas para reducir E a la mitad: ataque dirigido</th>
+<th>% para reducir E a la mitad: fallas aleatorias (media)</th>
+<th>E tras retirar el 10 %: dirigido</th>
+<th>E tras retirar el 10 %: aleatorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Miraflores</td>
+<td>11.7</td>
+<td>15.6</td>
+<td>0.554</td>
+<td>0.716</td>
+</tr>
+<tr>
+<td>San Isidro</td>
+<td>9.4</td>
+<td>13.9</td>
+<td>0.484</td>
+<td>0.657</td>
+</tr>
+<tr>
+<td>Surquillo</td>
+<td>9.6</td>
+<td>14.9</td>
+<td>0.49</td>
+<td>0.677</td>
+</tr>
+<tr>
+<td>Barranco</td>
+<td>7.5</td>
+<td>14.8</td>
+<td>0.418</td>
+<td>0.665</td>
+</tr>
+</tbody>
+</table></div><p>Fuente: elaboración propia (<code>reports/resiliencia_distritos.csv</code>).</p><p>Ante fallas aleatorias los cuatro distritos se comportan de forma parecida; la diferencia
+aparece en el ataque dirigido. Barranco pierde la mitad de su eficiencia al retirar solo el
+7.5 % de sus aristas, porque su red depende
+de pocos ejes norte–sur: las avenidas Almirante Miguel Grau y República de Panamá, y el tramo
+final de la Vía Expresa, que concentran sus segmentos críticos. Miraflores resiste
+hasta el 11.7 %, gracias a sus
+avenidas redundantes.</p><div class="junto"><p><img alt="Mapa 3. Comparación entre distritos" src="../img/mapa3_comparativo_distritos.png"/></p><p><em>Mapa 3.</em> Comparación entre distritos: densidad de intersecciones, eficiencia relativa,
+aristas sin <code>maxspeed</code> y fracción de aristas que el ataque dirigido debe retirar para reducir
+la eficiencia a la mitad. EPSG:32718. Fuente: elaboración propia con datos de OSM.</p></div><p><strong>Puntos únicos de falla.</strong> El grafo no dirigido tiene 155 puentes
+y 146 puntos de articulación, pero casi todos son
+triviales: el último tramo de una calle sin salida. Solo 2 puentes aíslan al menos diez intersecciones, ambos en
+calles residenciales de Surquillo, y ninguno
+es un puente físico de OSM. Los cruces de la Vía Expresa y de las quebradas son varios y
+paralelos (Mapa 4), así que ninguno es por sí solo un punto único de falla. La vulnerabilidad
+está en la concentración del flujo en pocos corredores, no en un tramo aislado.</p><div class="junto"><p><img alt="Mapa 4. Cortes, puntos de falla y POI" src="../img/mapa4_cortes_puentes_poi.png"/></p><p><em>Mapa 4.</em> Primer 10 % de aristas retiradas por el ataque dirigido, puentes no triviales,
+puentes y viaductos físicos de OSM, y puntos de interés por categoría. EPSG:32718. Fuente:
+elaboración propia con datos de OSM.</p></div></div><div class="seccion"><div class="junto"><h1>5. Discusión</h1><h2>5.1 Hallazgos frente a los objetivos</h2><p>La red de los cuatro distritos tiene un <strong>esqueleto de corredores</strong> claro. Las intersecciones
+y los segmentos con más flujo potencial no se reparten al azar: se alinean sobre el eje de la
+avenida Angamos y sus cruces con la Vía Expresa, Tomás Marsano y Arequipa, y sobre las vías
+rápidas cuando se pondera por tiempo. La betweenness <strong>confirma la jerarquía de OSM en su
+mayor parte</strong>, pero no del todo: casi una quinta parte de los segmentos críticos por longitud
+no son arteriales (80.7 % sí lo son). Son calles
+como Berlín o 28 de Julio en Miraflores, o Juan de Arona en San Isidro, que la clasificación de
+OSM no destaca pero que en la estructura de rutas cumplen una función de corredor. Ese es el
+aporte del análisis de red frente a la lectura del mapa: señala tramos que conviene vigilar
+aunque no figuren como avenidas principales.</p></div><p>El <strong>peso</strong> cambia la respuesta más de lo que sugiere la correlación global. Los rankings por
+longitud y por tiempo se parecen en conjunto (Spearman 0.811),
+pero comparten pocos segmentos en el extremo superior (Jaccard 0.298 en el top 5 %). La ruta más rápida canaliza el
+flujo hacia las vías de mayor velocidad (el porcentaje arterial sube al 94.7 %), mientras que la ruta más corta lo reparte
+entre calles paralelas. Un corredor que es crítico con los dos pesos es un candidato más
+robusto que uno que solo lo es con uno.</p><div class="junto"><h2>5.2 Relación con el territorio</h2><ul>
+<li><strong>Tipo de vía.</strong> La coincidencia con las arteriales indica que la jerarquía de OSM refleja
+  bien la función estructural de las grandes avenidas del área.</li>
+<li><strong>Equipamiento.</strong> Los POI casi no se relacionan con la betweenness (Spearman 0.002). No es una contradicción: la betweenness asume una
+  demanda uniforme, en la que todas las intersecciones intercambian viajes, y los colegios,
+  clínicas y supermercados suelen ubicarse en calles locales con acceso desde una avenida, no
+  sobre el cruce de dos. Para medir la presión que los equipamientos ejercen sobre los
+  corredores haría falta ponderar los pares origen–destino por la ubicación de los POI.</li>
+<li><strong>Barreras físicas.</strong> El acantilado de la Costa Verde, la quebrada de Armendáriz entre
+  Miraflores y Barranco, y la Vía Expresa, que va en trinchera, obligan a cruzar por puntos
+  concretos. Sin embargo, ninguno de esos cruces es un puente no trivial en el grafo: la
+  ciudad ofrece varios pasos paralelos, y la fragilidad aparece cuando se cortan varios a la
+  vez, como muestra el ataque dirigido.</li>
+<li><strong>Morfología.</strong> Surquillo combina la mayor densidad de intersecciones y el menor clustering,
+  la firma de una trama de manzanas pequeñas. Barranco, al sur, con menos accesos y bordes
+  naturales, tiene la menor eficiencia y la mayor vulnerabilidad dirigida.</li>
+</ul></div><div class="junto"><h2>5.3 Coherencia con la teoría de redes</h2><ul>
+<li><strong>Sin hubs, como predice la teoría de redes espaciales.</strong> El grado máximo es 6 y \(P(k)\) se concentra en \(k = 3\) y \(k = 4\). La red no es libre de
+  escala, y la importancia de un nodo está en su intermediación, no en su grado.</li>
+<li><strong>Mundo pequeño, con matices.</strong> La red tiene bajo clustering y distancias moderadas para su
+  tamaño, pero su eficiencia está acotada por la geometría: no hay atajos de larga distancia
+  como en el modelo de Watts y Strogatz. El papel de los atajos lo cumplen las vías rápidas,
+  que explican que la red real supere a la grilla en eficiencia.</li>
+<li><strong>Planaridad.</strong> Frente al grafo aleatorio espacial, también plano, la red real es más
+  eficiente y mucho menos triangulada: las calles forman manzanas de cuatro lados, no
+  triángulos.</li>
+<li><strong>Resiliencia.</strong> Como en las redes complejas en general (Albert et al., 2000), el ataque
+  dirigido degrada la red mucho más rápido que las fallas aleatorias. Aquí la causa no son los
+  hubs, que no existen, sino la concentración de las rutas en pocos corredores. La red es
+  robusta ante incidentes dispersos, pero vulnerable a cortes simultáneos en sus ejes
+  principales.</li>
+</ul></div><div class="junto"><h2>5.4 Limitaciones</h2><ul>
+<li><strong>Flujo potencial, no tráfico.</strong> La betweenness supone que cada par de intersecciones
+  intercambia un viaje por la ruta más corta o más rápida. No hay datos de aforo, así que los
+  resultados no permiten afirmar nada sobre el tráfico real ni sobre la congestión.</li>
+<li><strong>Completitud de OSM.</strong> Al 24.1 % de las aristas les
+  falta <code>maxspeed</code>, con mucha variación entre distritos. Las velocidades imputadas son medias
+  por tipo de vía: el ranking por tiempo es más incierto donde la imputación es mayor, como en
+  Surquillo.</li>
+<li><strong>Efectos de borde.</strong> Las rutas que salen del área por Lince, Jesús María, San Borja,
+  Santiago de Surco o Chorrillos no se modelan, así que la betweenness de las vías del
+  perímetro queda subestimada. Las métricas por distrito, calculadas en subgrafos recortados,
+  sirven para comparar distritos entre sí, no para describir la red conjunta.</li>
+<li><strong>Supuestos del modelo.</strong> Las velocidades son de flujo libre (sin semáforos ni giros
+  prohibidos), el carril del Metropolitano se excluyó (D12) y el ataque dirigido es estático:
+  recalcular la betweenness tras cada corte, más costoso, degradaría la red aún más rápido.</li>
+<li><strong>Sensibilidad a los parámetros.</strong> El porcentaje arterial del top es estable entre los
+  umbrales del 1 % y el 10 %, pero la coincidencia entre longitud y tiempo crece con el umbral.
+  El umbral de diez nodos para un puente no trivial es una convención, aunque los puentes por
+  encima de él son muy pocos con cualquier umbral razonable.</li>
+</ul></div></div><div class="seccion"><div class="junto"><h1>6. Conclusiones</h1><p><strong>Hallazgos principales.</strong></p><ol>
+<li>La red vial de Miraflores, San Isidro, Surquillo y Barranco tiene un esqueleto de
+   corredores críticos centrado en el eje de la avenida Angamos y sus cruces con la Vía
+   Expresa, Tomás Marsano y Arequipa. Las intersecciones críticas se concentran en Miraflores
+   y Surquillo.</li>
+<li>La betweenness coincide en su mayor parte con la jerarquía arterial de OSM: el 80.7 % de los segmentos críticos es arterial, frente
+   al 27.1 % de la red. También revela
+   corredores no declarados, como la calle Berlín o la avenida Juan de Arona.</li>
+<li>Ponderar por tiempo de viaje concentra el flujo potencial en las vías rápidas; los rankings
+   por longitud y por tiempo coinciden en conjunto, pero no en sus segmentos más críticos.</li>
+<li>Frente a modelos nulos del mismo tamaño, la red real es más eficiente y mucho menos
+   triangulada que un grafo aleatorio espacial, y supera ligeramente a una grilla gracias a sus
+   avenidas diagonales y vías rápidas.</li>
+<li>La red es robusta ante fallas dispersas, pero un ataque sobre sus corredores la degrada
+   mucho antes: basta retirar el 10.7 % de los
+   segmentos de mayor betweenness para reducir su eficiencia a la mitad. Barranco es el
+   distrito más vulnerable y Miraflores el más resiliente. No hay puntos únicos de falla
+   grandes.</li>
+</ol></div><p><strong>Implicancias para la gestión del territorio.</strong> Los segmentos críticos por longitud y por
+tiempo a la vez son prioritarios para el mantenimiento y para planificar desvíos: una obra
+simultánea en varios de ellos tiene un costo para la red mucho mayor que la suma de cortes
+aislados. La lista de corredores no arteriales con alta intermediación (<code>reports/top5_aristas.csv</code>)
+sirve para revisar la clasificación vial y la señalización de calles que ya funcionan como
+colectoras. En Barranco, cualquier intervención en sus pocos ejes norte–sur debería
+coordinarse con rutas alternativas.</p><div class="junto"><p><strong>Trabajos futuros.</strong></p><ul>
+<li>Ponderar los pares origen–destino por población o por los POI, para pasar del flujo
+  potencial uniforme a uno que refleje la demanda.</li>
+<li>Ampliar el área con un buffer de distritos vecinos, para reducir los efectos de borde.</li>
+<li>Simular ataques adaptativos (con betweenness recalculada) y cortes de corredores completos.</li>
+<li>Contrastar los corredores con datos de aforo o de velocidad observada, si están
+  disponibles.</li>
+</ul></div></div><div class="seccion"><div class="junto"><h1>7. Referencias</h1><p>Albert, R., Jeong, H., &amp; Barabási, A.-L. (2000). Error and attack tolerance of complex
+networks. <em>Nature, 406</em>(6794), 378–382. https://doi.org/10.1038/35019019</p></div><p>Barabási, A.-L. (2016). <em>Network science</em>. Cambridge University Press.</p><p>Barabási, A.-L., &amp; Albert, R. (1999). Emergence of scaling in random networks. <em>Science,
+286</em>(5439), 509–512. https://doi.org/10.1126/science.286.5439.509</p><p>Barthélemy, M. (2011). Spatial networks. <em>Physics Reports, 499</em>(1–3), 1–101.
+https://doi.org/10.1016/j.physrep.2010.11.002</p><p>Boeing, G. (2017). OSMnx: New methods for acquiring, constructing, analyzing, and visualizing
+complex street networks. <em>Computers, Environment and Urban Systems, 65</em>, 126–139.
+https://doi.org/10.1016/j.compenvurbsys.2017.05.004</p><p>Brandes, U. (2001). A faster algorithm for betweenness centrality. <em>Journal of Mathematical
+Sociology, 25</em>(2), 163–177. https://doi.org/10.1080/0022250X.2001.9990249</p><p>Crucitti, P., Latora, V., &amp; Porta, S. (2006). Centrality measures in spatial networks of urban
+streets. <em>Physical Review E, 73</em>(3), 036125. https://doi.org/10.1103/PhysRevE.73.036125</p><p>Freeman, L. C. (1977). A set of measures of centrality based on betweenness. <em>Sociometry,
+40</em>(1), 35–41. https://doi.org/10.2307/3033543</p><p>Hagberg, A. A., Schult, D. A., &amp; Swart, P. J. (2008). Exploring network structure, dynamics,
+and function using NetworkX. En G. Varoquaux, T. Vaught y J. Millman (Eds.), <em>Proceedings of
+the 7th Python in Science Conference (SciPy 2008)</em> (pp. 11–15).</p><p>Latora, V., &amp; Marchiori, M. (2001). Efficient behavior of small-world networks. <em>Physical
+Review Letters, 87</em>(19), 198701. https://doi.org/10.1103/PhysRevLett.87.198701</p><p>Newman, M. E. J. (2010). <em>Networks: An introduction</em>. Oxford University Press.</p><p>OpenStreetMap contributors. (2026). <em>OpenStreetMap</em> [Base de datos geográfica]. Datos
+disponibles bajo la Open Database License (ODbL). Consultado el 29 de noviembre de 2026 a
+través de la Overpass API. https://www.openstreetmap.org</p><p>Porta, S., Crucitti, P., &amp; Latora, V. (2006). The network analysis of urban streets: A primal
+approach. <em>Environment and Planning B: Planning and Design, 33</em>(5), 705–725.
+https://doi.org/10.1068/b32045</p><p>SciPy developers. (s. f.). <em>SciPy: Fundamental algorithms for scientific computing in Python</em>
+[Software]. https://scipy.org</p><p>Watts, D. J., &amp; Strogatz, S. H. (1998). Collective dynamics of 'small-world' networks.
+<em>Nature, 393</em>(6684), 440–442. https://doi.org/10.1038/30918</p></div><div class="seccion"><div class="junto"><h1>8. Anexos</h1><h2>Anexo A. Consulta exacta, fecha y hash del grafo</h2><ul>
+<li><strong>Límites distritales:</strong> <code>ox.geocode_to_gdf</code> con las consultas "Miraflores, Provincia de
+  Lima, Lima, Peru", "San Isidro, Provincia de Lima, Lima, Peru", "Surquillo, Provincia de
+  Lima, Lima, Peru" y "Barranco, Provincia de Lima, Lima, Peru".</li>
+<li><strong>Red vial:</strong> <code>ox.graph_from_polygon(union_de_los_4_poligonos, network_type="drive",
+  simplify=True)</code> (con <code>retain_all=False</code>, valor por defecto). Para medir la simplificación,
+  la misma llamada con <code>simplify=False</code>, sobre la misma respuesta de Overpass en caché.</li>
+<li><strong>Puntos de interés:</strong> <code>ox.features_from_polygon(union_de_los_4_poligonos,
+  tags={"amenity": ["hospital", "clinic", "school", "university"], "shop": ["mall",
+  "supermarket"]})</code>.</li>
+<li><strong>Fecha de los datos de OSM</strong> (<code>timestamp_osm_base</code> de Overpass): 2026-11-29T18:38:47Z.</li>
+<li><strong>Hash SHA-256 del grafo utilizado</strong> (<code>data/lima4_drive.graphml</code>):
+  <code>2dfc2a0c1b370898b0754cfd6960fc7466e7e3fd02d7910962010ac280c54874</code>.
+  Los hashes de los cuatro archivos descargados están en <code>data/MANIFEST.sha256</code>; la consulta,
+  la fecha y las versiones, en <code>data/metadata_descarga.json</code>.</li>
+</ul></div><div class="junto"><h2>Anexo B. Entorno y reproducibilidad</h2><ul>
+<li><strong>Versiones:</strong> OSMnx 2.1.1, NetworkX 3.7, GeoPandas 1.2.0,
+  Shapely 2.2.0, NumPy 2.5.5,
+  pandas 3.1.1, Matplotlib 3.11.2 y Rtree 1.4.1.
+  El entorno completo está en <code>requirements.txt</code> y se instala con uv.</li>
+<li><strong>Ejecución:</strong> <code>python scripts/ejecutar_todo.py --desde 02</code> reproduce todo el análisis desde
+  los datos guardados, sin consultar OSM; <code>python scripts/ejecutar_todo.py</code> incluye la
+  descarga. <code>python scripts/check_cifras.py</code> comprueba que cada cifra de este artículo coincida
+  con la que calculó el código (<code>reports/cifras.json</code>).</li>
+<li><strong>Semilla:</strong> <code>seed = 42</code> en todo muestreo aleatorio (orígenes de la eficiencia, modelo nulo,
+  orden de los cortes aleatorios).</li>
+</ul></div><div class="junto"><h2>Anexo C. Código fuente, tablas extendidas y decisiones</h2><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notebooks/01</code>–<code>05</code> y <code>07</code>–<code>09</code> (ocho notebooks, de <code>01_descarga_osm</code> a <code>09_cartografia</code>)</td>
+<td>Pipeline completo, con sus salidas</td>
+</tr>
+<tr>
+<td><code>src/redes.py</code></td>
+<td>Eficiencia global y relativa, circuity de rutas, diámetro y componentes</td>
+</tr>
+<tr>
+<td><code>reports/tabla_distritos.csv</code></td>
+<td>Métricas globales por distrito (Tabla 1)</td>
+</tr>
+<tr>
+<td><code>reports/top5_nodos.csv</code>, <code>reports/top5_aristas.csv</code></td>
+<td>Ranking completo de intersecciones y segmentos críticos</td>
+</tr>
+<tr>
+<td><code>reports/modelo_nulo.csv</code></td>
+<td>Comparación con los modelos nulos (Tabla 3)</td>
+</tr>
+<tr>
+<td><code>reports/curvas_cortes.csv</code>, <code>reports/resiliencia_distritos.csv</code></td>
+<td>Curvas de degradación y resiliencia por distrito (Figura 2, Tabla 4)</td>
+</tr>
+<tr>
+<td><code>reports/puentes.csv</code></td>
+<td>Puentes del grafo y nodos que aísla cada uno</td>
+</tr>
+<tr>
+<td><code>docs/decisiones.md</code></td>
+<td>Decisiones metodológicas D1–D12, con alternativas y justificación</td>
+</tr>
+</tbody>
+</table></div><div class="junto"><h2>Anexo D. Uso de herramientas de IA</h2><p>El código y la redacción se desarrollaron con asistencia de Claude Code (Anthropic) como
+implementador. Cada bloque de trabajo fue revisado por un segundo agente (Antigravity, de
+Google) como juez, cuyos veredictos están en <code>docs/agentes/revisiones/</code>. Las decisiones
+metodológicas, la verificación de resultados y la defensa del trabajo son responsabilidad del
+equipo.</p></div></div></body></html>

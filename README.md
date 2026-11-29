@@ -31,7 +31,7 @@ escribe a mano (ver `AGENTS.md` §9).
 
 | Carpeta | Contenido |
 |---|---|
-| `notebooks/` | Pipeline `01`–`06`: descarga, limpieza, POI, métricas, centralidades y mapas |
+| `notebooks/` | Pipeline `01`–`05` y `07`–`09`: descarga, limpieza, POI, métricas, centralidades, modelo nulo, cortes y mapas |
 | `src/` | Configuración común (`config.py`) y registro de cifras (`cifras.py`) |
 | `data/` | Grafo y capas descargadas, metadatos de la descarga y `MANIFEST.sha256` |
 | `reports/` | `cifras.json`: el registro único de cifras |

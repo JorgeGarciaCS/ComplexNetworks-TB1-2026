@@ -9,6 +9,7 @@ grafos, que el anexo del artículo debe citar.
 """
 import argparse
 import hashlib
+import json
 import pathlib
 import sys
 import time
@@ -28,14 +29,24 @@ def escribir_manifest() -> None:
     Los .graphml derivados no entran: se regeneran en cada corrida.
     """
     sys.path.insert(0, str(RAIZ))
-    from src.config import DISTRITOS_GPKG, GRAFO_CRUDO, GRAFO_CRUDO_GPKG, POIS_GPKG
+    from src.cifras import registrar
+    from src.config import DISTRITOS_GPKG, GRAFO_CRUDO, GRAFO_CRUDO_GPKG, METADATA, POIS_GPKG
 
     lineas = []
     for ruta in (GRAFO_CRUDO, GRAFO_CRUDO_GPKG, DISTRITOS_GPKG, POIS_GPKG):
         h = hashlib.sha256(ruta.read_bytes()).hexdigest()
         lineas.append(f"{h}  {ruta.name}")
+        if ruta == GRAFO_CRUDO:
+            registrar("datos.hash_grafo", h)
     (DATA / "MANIFEST.sha256").write_text("\n".join(lineas) + "\n", encoding="utf-8")
     print(f"data/MANIFEST.sha256: {len(lineas)} archivos")
+
+    # Trazabilidad para el anexo del artículo: fecha de los datos y versiones, desde lo que
+    # escribió 01 (data/metadata_descarga.json), para que el texto las cite con ancla.
+    meta = json.loads(METADATA.read_text(encoding="utf-8"))
+    registrar("datos.fecha_osm", meta["fecha_datos_osm_utc"][0])
+    for paquete, version in meta["versiones"].items():
+        registrar(f"version.{paquete}", version)
 
 
 def main() -> int:
