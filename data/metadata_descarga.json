@@ -1,0 +1,56 @@
+{
+ "fecha_descarga_utc": "2026-11-29T19:31:38+00:00",
+ "consultas": {
+  "distritos": {
+   "funcion": "ox.geocode_to_gdf",
+   "consultas": {
+    "miraflores": "Miraflores, Provincia de Lima, Lima, Peru",
+    "san_isidro": "San Isidro, Provincia de Lima, Lima, Peru",
+    "surquillo": "Surquillo, Provincia de Lima, Lima, Peru",
+    "barranco": "Barranco, Provincia de Lima, Lima, Peru"
+   }
+  },
+  "grafo": {
+   "funcion": "ox.graph_from_polygon",
+   "poligono": "union de los 4 distritos",
+   "network_type": "drive",
+   "simplify": true,
+   "retain_all": false,
+   "medicion_sin_simplificar": "misma llamada con simplify=False (cache compartida)"
+  },
+  "pois": {
+   "funcion": "ox.features_from_polygon",
+   "poligono": "union de los 4 distritos",
+   "tags": {
+    "amenity": [
+     "hospital",
+     "clinic",
+     "school",
+     "university"
+    ],
+    "shop": [
+     "mall",
+     "supermarket"
+    ]
+   }
+  },
+  "overpass_url": "https://overpass-api.de/api",
+  "nominatim_url": "https://nominatim.openstreetmap.org/"
+ },
+ "versiones": {
+  "osmnx": "2.1.1",
+  "networkx": "3.7",
+  "geopandas": "1.2.0",
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "shapely": "2.2.0",
+  "rtree": "1.4.1",
+  "pandas": "3.1.1"
+ },
+ "archivos": [
+  "lima4_drive.graphml",
+  "lima4_drive.gpkg",
+  "lima4_distritos.gpkg",
+  "lima4_pois.gpkg"
+ ]
+}

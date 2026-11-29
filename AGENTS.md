@@ -29,16 +29,17 @@ manda el enunciado y se corrige este archivo. El enunciado está en
 
 Cada notebook lee del disco lo que produjo el anterior y se ejecuta con el directorio de
 trabajo en `notebooks/`. Los notebooks son la fuente: los `scripts/generar_nb_fase*.py` son el
-histórico del Hito 1 y ya no se mantienen.
+histórico del Hito 1 y ya no se mantienen. Las rutas, los distritos, el CRS y la semilla
+están en `src/config.py`. **Solo `01` consulta OSM**; `02`–`06` leen únicamente de `data/`.
 
 | Notebook | Entrada | Salida | Qué hace |
 |---|---|---|---|
-| `01_descarga_osm` | Overpass (OSMnx) | `data/*_drive.graphml`, `.gpkg` | Descarga con `simplify=True` y registra la fecha, la consulta y las versiones |
-| `02_limpieza_y_proyeccion` | `*_drive.graphml` | `*_drive_proj.graphml` | Faltantes, imputación de `maxspeed` por `highway` y proyección a EPSG:32718 (falta añadir `travel_time`) |
-| `03_capas_poi` | `*_drive_proj.graphml` | `*_drive_poi.graphml` | Une los POI atractores al nodo más cercano (`poi_count`) |
-| `04_eda_metricas_globales` | `*_drive_poi.graphml` | figuras y cifras | Métricas globales normalizadas por km² |
-| `05_centralidades_corredores` | `*_drive_poi.graphml` | `*_drive_centralities.graphml` | Betweenness, closeness y PageRank, más el ranking de corredores |
-| `06_cartografia` | `*_drive_centralities.graphml` | `docs/img/*.png` | Mapas con escala, norte y leyenda |
+| `01_descarga_osm` | Nominatim y Overpass | `data/lima4_drive.graphml`/`.gpkg`, `lima4_distritos.gpkg`, `lima4_pois.gpkg`, `metadata_descarga.json` | Descarga sobre la unión de los 4 distritos con `simplify=True` (y mide la red sin simplificar), aplica el `assert` de tamaño y registra la fecha, las consultas y las versiones |
+| `02_limpieza_y_proyeccion` | `lima4_drive.graphml`, `lima4_distritos.gpkg` | `lima4_drive_proj.graphml` | Proyección a EPSG:32718, atributo `distrito` por join espacial, faltantes e imputación de `maxspeed` (falta `travel_time`) |
+| `03_capas_poi` | `lima4_drive_proj.graphml`, `lima4_pois.gpkg` | `lima4_drive_poi.graphml` | Une los POI atractores al nodo más cercano (`poi_count`) |
+| `04_eda_metricas_globales` | `lima4_drive_poi.graphml`, `lima4_distritos.gpkg` | cifras | Métricas globales normalizadas por km² |
+| `05_centralidades_corredores` | `lima4_drive_poi.graphml` | `lima4_drive_centralities.graphml` | Betweenness y closeness exactas, y nodos críticos (top 5 %) |
+| `06_cartografia` | `lima4_drive_centralities.graphml`, `lima4_distritos.gpkg` | `docs/img/*.png` | Mapas con límites distritales, escala, norte y leyenda |
 
 Los notebooks nuevos (modelo nulo, cortes, comparación entre distritos) van con el número
 siguiente y se añaden a esta tabla en el mismo PR. Cuando un notebook repite lógica, esa
@@ -131,12 +132,15 @@ enunciado) no cuenta. Ningún agente simula el veredicto de otro.
 
 ## 7. Comandos
 
-En Windows, `py` en lugar de `python` si no hay venv activo.
+El entorno se gestiona con **uv** en `.venv/`. En los comandos de abajo, `python` es el del
+venv. En Windows se llama directamente a `.venv\Scripts\python.exe` (en PowerShell,
+`activate` suele fallar por la `ExecutionPolicy`); en Linux, `.venv/bin/python`.
 
 ```
-pip install -r requirements.txt
+uv venv --python 3.13 .venv
+uv pip install -r requirements.txt
 python scripts/ejecutar_todo.py            # 01 → último; falla si alguno falla
-python scripts/ejecutar_todo.py --desde 02 # sin volver a descargar de Overpass
+python scripts/ejecutar_todo.py --desde 02 # sin consultar OSM: usa los datos de data/
 python scripts/check_cifras.py             # anclas del texto contra reports/cifras.json
 python scripts/check_cifras.py --autoprueba
 python scripts/verificar_sin_ejecutar.py   # para el juez: notebooks ejecutados y hashes, sin kernel

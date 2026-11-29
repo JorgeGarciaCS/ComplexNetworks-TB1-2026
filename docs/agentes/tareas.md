@@ -23,7 +23,7 @@ el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
 | Tarea | Título | Defiende | Depende de | Rúbrica | Estado |
 |---|---|---|---|---|---|
 | T0 | Organización multiagente y flujo local | Jose | — | Reproducibilidad | APROBADA (sin ronda de juez, ver T0) |
-| T1 | Área ampliada (4 distritos) y respaldo offline | Jorge | T0 | Datos | PENDIENTE |
+| T1 | Área ampliada (4 distritos) y respaldo offline | Jorge | T0 | Datos | APROBADA (ronda 2) |
 | T2 | Cifras ancladas e informe del Hito 1 | Jorge | T1 | Reproducibilidad | PENDIENTE |
 | T3 | Calidad de datos, POIs y trazabilidad | Jorge | T1 | Datos | PENDIENTE |
 | T4 | Betweenness por longitud y por tiempo | Jose | T1, T3 | Rigor | PENDIENTE |
@@ -50,11 +50,10 @@ el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
 
 ## T1. Área ampliada (4 distritos) y respaldo offline
 - [ ] `01` descarga la red conjunta continua de Miraflores, San Isidro, Surquillo y Barranco
-      (sin cortar vías en fronteras interdistritales) con `simplify=False`, registra el conteo
-      previo (`red.nodos_sin_simplificar`, `red.aristas_sin_simplificar`), aplica
-      `ox.simplify_graph(G)` y guarda el grafo simplificado en `data/` (`.graphml` y `.gpkg`).
-      En `docs/decisiones.md` se deja escrito que el resultado equivale a `simplify=True`, como
-      pide el enunciado, y que se hace en dos pasos para poder medir el efecto.
+      (sin cortar vías en fronteras interdistritales) con `simplify=True` y la guarda en `data/`
+      (`.graphml` y `.gpkg`). Una llamada idéntica con `simplify=False`, sobre la misma caché
+      de Overpass, registra el conteo previo (`red.nodos_sin_simplificar`,
+      `red.aristas_sin_simplificar`). Queda documentado en D1b.
 - [ ] `01` descarga y guarda en `data/` (`.gpkg`) los polígonos de los 4 distritos y la capa
       de POIs atractores de los 4 distritos, de modo que `02`–`06` lean solo desde disco y no
       consulten Overpass ni Nominatim en vivo.
