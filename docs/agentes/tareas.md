@@ -32,7 +32,7 @@ el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
 | T7 | Modelo nulo | Jose | T5 | Rigor | APROBADA (bloque B, con menores) |
 | T8 | Simulación de cortes y puntos de falla | Dayana | T4, T5 | Rigor, Interpretación | APROBADA (bloque B, con menores) |
 | T9 | Cartografía del área ampliada | Dayana | T4, T5, T6, T8 | Cartografía | EN REVISIÓN (bloque C) |
-| T10 | Artículo científico | Los tres | T2–T9 | Interpretación, Comunicación | PENDIENTE |
+| T10 | Artículo científico | Los tres | T2–T9 | Interpretación, Comunicación | EN REVISIÓN (bloque C) |
 | T11 | Reproducibilidad final y cierre técnico | Jorge | T1–T10 | Reproducibilidad | PENDIENTE |
 | T12 | Diapositivas, guion, video y entrega | Los tres | T10, T11 | Comunicación | PENDIENTE |
 
