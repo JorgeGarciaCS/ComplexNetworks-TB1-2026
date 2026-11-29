@@ -26,11 +26,11 @@ el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
 | T1 | Área ampliada (4 distritos) y respaldo offline | Jorge | T0 | Datos | APROBADA (ronda 2) |
 | T2 | Cifras ancladas e informe del Hito 1 | Jorge | T1 | Reproducibilidad | APROBADA (bloque A, ronda 2) |
 | T3 | Calidad de datos, POIs y trazabilidad | Jorge | T1 | Datos | APROBADA (bloque A, ronda 2) |
-| T4 | Betweenness por longitud y por tiempo | Jose | T1, T3 | Rigor | EN REVISIÓN (bloque B) |
-| T5 | Métricas globales y locales por distrito | Jose | T1, T3 | Rigor | EN REVISIÓN (bloque B) |
-| T6 | Ranking y contraste de corredores críticos | Jose | T4 | Interpretación | EN REVISIÓN (bloque B) |
-| T7 | Modelo nulo | Jose | T5 | Rigor | EN REVISIÓN (bloque B) |
-| T8 | Simulación de cortes y puntos de falla | Dayana | T4, T5 | Rigor, Interpretación | EN REVISIÓN (bloque B) |
+| T4 | Betweenness por longitud y por tiempo | Jose | T1, T3 | Rigor | APROBADA (bloque B, con menores) |
+| T5 | Métricas globales y locales por distrito | Jose | T1, T3 | Rigor | APROBADA (bloque B, con menores) |
+| T6 | Ranking y contraste de corredores críticos | Jose | T4 | Interpretación | APROBADA (bloque B, con menores) |
+| T7 | Modelo nulo | Jose | T5 | Rigor | APROBADA (bloque B, con menores) |
+| T8 | Simulación de cortes y puntos de falla | Dayana | T4, T5 | Rigor, Interpretación | APROBADA (bloque B, con menores) |
 | T9 | Cartografía del área ampliada | Dayana | T4, T5, T6, T8 | Cartografía | PENDIENTE |
 | T10 | Artículo científico | Los tres | T2–T9 | Interpretación, Comunicación | PENDIENTE |
 | T11 | Reproducibilidad final y cierre técnico | Jorge | T1–T10 | Reproducibilidad | PENDIENTE |
