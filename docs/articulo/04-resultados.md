@@ -26,7 +26,8 @@ intersecciones mide 10 581 m <!-- CIFRA: red.diametro_m = 10581 --> y atraviesa 
 <!-- CIFRA: red.clustering = 0.0461 -->, propio de una trama de manzanas cuadrangulares en la que
 casi no hay triángulos.
 
-La Tabla 1 y el Mapa 3 comparan los distritos. Cada métrica se calcula en el subgrafo del
+La Tabla 1 compara los distritos (el Mapa 3, en la sección 4.4, lo resume en coropletas junto
+con su resiliencia). Cada métrica se calcula en el subgrafo del
 distrito, así que incluye un efecto de borde, pero la comparación es válida porque todas están
 normalizadas por área o por número de nodos.
 
@@ -54,12 +55,6 @@ acantilado y la quebrada de Armendáriz, alcanza una eficiencia relativa de solo
 (2.171 <!-- CIFRA: red.closeness_media.barranco = 2.171 --> en Barranco frente a 3.08
 <!-- CIFRA: red.closeness_media.miraflores = 3.08 --> en Miraflores, en unidades de
 $10^{-4}\,\text{m}^{-1}$): ocupa el centro del área y tiene todo más cerca.
-
-![Mapa 3. Comparación entre distritos](../img/mapa3_comparativo_distritos.png)
-
-*Mapa 3.* Comparación entre distritos: densidad de intersecciones, eficiencia relativa,
-aristas sin `maxspeed` y fracción de aristas que el ataque dirigido debe retirar para reducir
-la eficiencia a la mitad. EPSG:32718. Fuente: elaboración propia con datos de OSM.
 
 ## 4.2 Corredores críticos
 
@@ -201,6 +196,12 @@ de pocos ejes norte–sur: las avenidas Almirante Miguel Grau y República de Pa
 final de la Vía Expresa, que concentran sus segmentos críticos. Miraflores resiste
 hasta el 11.7 % <!-- CIFRA: cortes.f_mitad.dirigido.miraflores = 11.7 -->, gracias a sus
 avenidas redundantes.
+
+![Mapa 3. Comparación entre distritos](../img/mapa3_comparativo_distritos.png)
+
+*Mapa 3.* Comparación entre distritos: densidad de intersecciones, eficiencia relativa,
+aristas sin `maxspeed` y fracción de aristas que el ataque dirigido debe retirar para reducir
+la eficiencia a la mitad. EPSG:32718. Fuente: elaboración propia con datos de OSM.
 
 **Puntos únicos de falla.** El grafo no dirigido tiene 155 puentes <!-- CIFRA: cortes.puentes = 155 -->
 y 146 puntos de articulación <!-- CIFRA: cortes.puntos_articulacion = 146 -->, pero casi todos son

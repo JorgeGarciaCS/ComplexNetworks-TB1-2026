@@ -7,7 +7,7 @@ $V$ son intersecciones y finales de vía, y las aristas $E$ son segmentos de cal
 En la representación *primal* (Porta et al., 2006) cada arista conserva atributos geométricos
 y semánticos: longitud, tipo de vía (`highway`), sentido (`oneway`), velocidad máxima y tiempo
 de viaje. Con $N = |V|$ nodos y $L = |E|$ aristas, el grado $k_i$ de un nodo es el número de
-segmentos que llegan a él, y $P(k)$ es la distribución de grados.
+segmentos que llegan a él, y $P(k)$ es la distribución de grados (Newman, 2010; Barabási, 2016).
 
 ## 2.2 Particularidades de las redes espaciales
 

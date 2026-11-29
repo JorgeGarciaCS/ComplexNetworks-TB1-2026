@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 import markdown
+from bs4 import BeautifulSoup
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 ART = RAIZ / "docs" / "articulo"
@@ -38,7 +39,41 @@ th, td { border: 1px solid #999; padding: 3px 5px; } th { background: #eee; }
 img { max-width: 100%; display: block; margin: 0.8em auto 0.2em; page-break-inside: avoid; }
 code { font-size: 8.8pt; background: #f3f3f3; padding: 0 2px; overflow-wrap: anywhere; }
 .seccion { page-break-before: auto; }
+.junto { break-inside: avoid; page-break-inside: avoid; }
 """
+
+
+def agrupar_con_siguiente(html: str) -> str:
+    """Envuelve cada título, pie de tabla o imagen junto con el bloque que lo sigue en un
+    contenedor que no se parte entre páginas: así no quedan títulos huérfanos al pie."""
+    sopa = BeautifulSoup(html, "html.parser")
+
+    def ata(el):
+        if el.name in ("h1", "h2", "h3"):
+            return True
+        if el.name == "p":
+            hijos = [c for c in el.children if getattr(c, "name", None) or str(c).strip()]
+            if len(hijos) == 1 and getattr(hijos[0], "name", None) in ("strong", "img"):
+                return True                      # "**Objetivos específicos.**" o una imagen
+            if el.em and el.get_text().lstrip().startswith("Tabla"):
+                return True                      # pie de tabla, que va antes de la tabla
+        return False
+
+    bloques = [c for c in sopa.contents if getattr(c, "name", None)]
+    salida, grupo = [], []
+    for el in bloques:
+        grupo.append(el)
+        if not ata(el):
+            if len(grupo) > 1:
+                caja = sopa.new_tag("div", attrs={"class": "junto"})
+                for g in grupo:
+                    caja.append(g.extract())
+                salida.append(caja)
+            else:
+                salida.append(el.extract())
+            grupo = []
+    salida += [g.extract() for g in grupo]
+    return "".join(str(s) for s in salida)
 
 
 def proteger_math(texto):
@@ -66,7 +101,7 @@ def construir_html() -> pathlib.Path:
         texto = re.sub(r"[ \t]*\n?[ \t]*<!--.*?-->", "", md.read_text(encoding="utf-8"), flags=re.S)
         texto, math = proteger_math(texto)
         html = markdown.markdown(texto, extensions=["tables", "sane_lists"])
-        partes.append(f'<div class="seccion">{restaurar_math(html, math)}</div>')
+        partes.append(f'<div class="seccion">{agrupar_con_siguiente(restaurar_math(html, math))}</div>')
     pagina = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <title>Corredores críticos de la red vial: Miraflores, San Isidro, Surquillo y Barranco</title>
 <style>{CSS}</style>

@@ -38,7 +38,7 @@
 
 | Archivo | Contenido |
 |---|---|
-| `notebooks/01_descarga_osm.ipynb` … `09_cartografia.ipynb` | Pipeline completo, con sus salidas |
+| `notebooks/01`–`05` y `07`–`09` (ocho notebooks, de `01_descarga_osm` a `09_cartografia`) | Pipeline completo, con sus salidas |
 | `src/redes.py` | Eficiencia global y relativa, circuity de rutas, diámetro y componentes |
 | `reports/tabla_distritos.csv` | Métricas globales por distrito (Tabla 1) |
 | `reports/top5_nodos.csv`, `reports/top5_aristas.csv` | Ranking completo de intersecciones y segmentos críticos |

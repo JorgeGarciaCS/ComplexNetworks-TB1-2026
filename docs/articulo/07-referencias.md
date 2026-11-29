@@ -41,9 +41,8 @@ Porta, S., Crucitti, P., & Latora, V. (2006). The network analysis of urban stre
 approach. *Environment and Planning B: Planning and Design, 33*(5), 705–725.
 https://doi.org/10.1068/b32045
 
-Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: Fundamental algorithms
-for scientific computing in Python. *Nature Methods, 17*, 261–272.
-https://doi.org/10.1038/s41592-019-0686-2
+SciPy developers. (s. f.). *SciPy: Fundamental algorithms for scientific computing in Python*
+[Software]. https://scipy.org
 
 Watts, D. J., & Strogatz, S. H. (1998). Collective dynamics of 'small-world' networks.
 *Nature, 393*(6684), 440–442. https://doi.org/10.1038/30918

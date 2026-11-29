@@ -14,3 +14,4 @@ nbformat
 nbclient
 ipykernel
 markdown
+beautifulsoup4

@@ -1,6 +1,6 @@
 # 3. Metodología
 
-El pipeline está en nueve notebooks (`notebooks/01`–`09`). Cada uno lee de disco lo que produjo
+El pipeline está en ocho notebooks (`notebooks/01`–`05` y `07`–`09`; la cartografía pasó de `06` a `09` porque usa los resultados de `08`). Cada uno lee de disco lo que produjo
 el anterior, y todas las cifras de este artículo salen de `reports/cifras.json`, que escriben
 los notebooks. Las decisiones metodológicas, con sus alternativas, están en
 `docs/decisiones.md` (D1–D12).
@@ -18,7 +18,8 @@ que exige el estudio, forman una trama continua y tienen morfologías contrastan
 la red con `ox.graph_from_polygon` sobre la **unión** de los cuatro polígonos, con
 `network_type='drive'`, para no cortar las vías que cruzan las fronteras internas. El tipo
 `drive` corresponde a un estudio de corredores de tránsito vehicular, cuyas rutas dependen de
-los sentidos de circulación (D2). Los datos de OSM tienen fecha 2026-11-29T18:38:47Z
+los sentidos de circulación (D2). Los datos son de OpenStreetMap (OpenStreetMap contributors,
+2026) y tienen fecha 2026-11-29T18:38:47Z
 <!-- CIFRA: datos.fecha_osm = 2026-11-29T18:38:47Z --> (marca `timestamp_osm_base` de Overpass)
 y se procesaron con OSMnx 2.1.1 <!-- CIFRA: version.osmnx = 2.1.1 -->. La consulta exacta está
 en el Anexo 8.
@@ -114,7 +115,7 @@ de comercio mayor <!-- CIFRA: red.pois.comercio = 63 --> (centros comerciales y 
 Python 3 con OSMnx 2.1.1 <!-- CIFRA: version.osmnx = 2.1.1 -->, NetworkX 3.7
 <!-- CIFRA: version.networkx = 3.7 --> (Hagberg et al., 2008), GeoPandas 1.2.0
 <!-- CIFRA: version.geopandas = 1.2.0 -->, Shapely 2.2.0 <!-- CIFRA: version.shapely = 2.2.0 -->,
-NumPy 2.5.5 <!-- CIFRA: version.numpy = 2.5.5 -->, SciPy (Virtanen et al., 2020), Matplotlib
+NumPy 2.5.5 <!-- CIFRA: version.numpy = 2.5.5 -->, SciPy (SciPy developers, s. f.), Matplotlib
 3.11.2 <!-- CIFRA: version.matplotlib = 3.11.2 --> y Rtree 1.4.1 <!-- CIFRA: version.rtree = 1.4.1 -->.
 Las distancias entre todos los pares se calculan con `scipy.sparse.csgraph.dijkstra`.
 
