@@ -34,7 +34,7 @@ el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
 | T9 | Cartografía del área ampliada | Dayana | T4, T5, T6, T8 | Cartografía | APROBADA (bloque C, con menores) |
 | T10 | Artículo científico | Los tres | T2–T9 | Interpretación, Comunicación | APROBADA (bloque C, con menores) |
 | T11 | Reproducibilidad final y cierre técnico | Jorge | T1–T10 | Reproducibilidad | HECHA (verificada en clon limpio, sin juez) |
-| T12 | Diapositivas, guion, video y entrega | Los tres | T10, T11 | Comunicación | PENDIENTE |
+| T12 | Diapositivas, guion, video y entrega | Los tres | T10, T11 | Comunicación | EN CURSO |
 
 ---
 
@@ -202,8 +202,10 @@ el 29/11/2026. Cuando un criterio va más allá del enunciado, se indica.
 ## T12. Diapositivas, guion, video y entrega
 - [ ] Diapositivas de exposición listas con los mapas en alta resolución, tablas clave y
       conclusiones.
-- [ ] `docs/guion.md` con tiempos (10 min exactos) y responsable de cada parte, con cifras
-      ancladas y `check_cifras.py` en verde.
+- [x] `docs/guion_video.md`: guion del video con tiempos (10 min), responsable y acciones en
+      pantalla, con cifras ancladas y `check_cifras.py` en verde.
+- [ ] `docs/guion_exposicion.md`: guion de la exposición (hoy **borrador**), que se ajusta al
+      PPT de Dayana; incluye las preguntas probables con su respuesta.
 - [ ] Video de 10 min grabado; enlace añadido en el `README.md`.
 - [ ] Lista de preguntas probables con su respuesta, para la exposición (rúbrica: respuesta a
       preguntas).
