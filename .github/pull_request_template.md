@@ -1,0 +1,28 @@
+## Trabajo Final, Hito 2 (EB1)
+PR único `tf/hito2 → main`. Cada tarea se revisó en local antes de integrarse, salvo las excepciones indicadas en la tabla.
+
+## Tareas y veredictos
+| Tarea | Rama | Veredicto final | Rondas | Defiende |
+|---|---|---|---|---|
+| T0 | `feature/T0-organizacion` | Sin ronda: solo organización (ver `docs/agentes/tareas.md`) | 0 | Jose |
+
+## Verificación
+- [ ] `python scripts/ejecutar_todo.py` en verde, en una máquina limpia
+- [ ] `python scripts/check_cifras.py` en verde
+- [ ] Ninguna cifra sin ancla `<!-- CIFRA: … -->`
+- [ ] Definición de "hecho" (`AGENTS.md` §6) completa
+
+## Rúbrica
+| Criterio | Peso | Dónde se cubre |
+|---|---|---|
+| Datos | 15 % |  |
+| Rigor de red | 30 % |  |
+| Cartografía | 15 % |  |
+| Interpretación | 20 % |  |
+| Reproducibilidad | 10 % |  |
+| Comunicación | 10 % |  |
+
+## Uso de IA
+- **Qué generó la IA (Claude Code, implementador):**
+- **Qué revisó la IA (Antigravity/Gemini, juez):** los veredictos de la tabla de tareas
+- **Qué revisó o cambió cada integrante:**
