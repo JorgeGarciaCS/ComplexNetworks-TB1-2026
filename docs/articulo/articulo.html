@@ -17,7 +17,7 @@ code { font-size: 8.8pt; background: #f3f3f3; padding: 0 2px; overflow-wrap: any
 </style>
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-</head><body><div class="seccion"><div class="junto"><h1>Corredores críticos de flujo potencial en la red vial de Miraflores, San Isidro, Surquillo y Barranco (Lima): centralidad de intermediación, modelos nulos y cortes de vía con OpenStreetMap</h1><p><strong>Autores:</strong> Dayana Gomez, Jose Villanueva y Jorge. Universidad Peruana de Ciencias Aplicadas
+</head><body><div class="seccion"><div class="junto"><h1>Corredores críticos de flujo potencial en la red vial de Miraflores, San Isidro, Surquillo y Barranco (Lima): centralidad de intermediación, modelos nulos y cortes de vía con OpenStreetMap</h1><p><strong>Autores:</strong> Dayana Kety Gómez Rodriguez, José Javier Villanueva Aramburú y Jorge Rolando Garcia Roca. Universidad Peruana de Ciencias Aplicadas
 (UPC), Escuela de Ciencias de la Computación. Curso Complex Networks (1ACC0202), periodo
 2026-2.</p></div><div class="junto"><h2>Resumen</h2><p>¿Qué intersecciones y segmentos concentran el flujo potencial de la red vial de cuatro
 distritos contiguos de Lima, y cuánto coinciden con las vías que OpenStreetMap (OSM) declara
@@ -95,8 +95,9 @@ restringen la topología (Barthélemy, 2011). Tres consecuencias guían este tra
   (2001). En una red vial mide <strong>flujo potencial</strong>: cuánto se usaría un elemento si cada
   intersección enviara un viaje a cada otra por la ruta más corta (Crucitti et al., 2006). No
   equivale a tráfico observado, que depende de la demanda real.</li>
-<li><strong>Cercanía (closeness).</strong> Inversa de la distancia media de un nodo al resto: alta en los
-  nodos desde los que todo queda cerca.</li>
+<li><strong>Cercanía (closeness).</strong> Inversa de la distancia media entre un nodo y el resto: alta en
+  los nodos más cercanos al resto de la red. En el grafo dirigido se usan, como hace NetworkX,
+  las distancias <strong>hacia</strong> el nodo, así que mide lo accesible que es llegar a él desde el resto.</li>
 <li><strong>PageRank.</strong> Probabilidad estacionaria de un caminante aleatorio que sigue las aristas
   dirigidas; en una red vial refleja la accesibilidad por los sentidos de circulación.</li>
 <li><strong>Centralidad de grado.</strong> \(k_i/(N-1)\), la más local.</li>
@@ -216,9 +217,14 @@ de la eficiencia de una red ideal de líneas rectas. Los segmentos son casi rect
 segmento 1.019), y la ruta más larga entre dos
 intersecciones mide 10 581 m y atraviesa 108 aristas. El clustering medio es bajo, 0.0461, propio de una trama de manzanas cuadrangulares en la que
 casi no hay triángulos.</p><p>La Tabla 1 compara los distritos (el Mapa 3, en la sección 4.4, lo resume en coropletas junto
-con su resiliencia). Cada métrica se calcula en el subgrafo del
-distrito, así que incluye un efecto de borde, pero la comparación es válida porque todas están
-normalizadas por área o por número de nodos.</p><div class="junto"><p><em>Tabla 1.</em> Métricas por distrito (subgrafo de cada distrito).</p><table>
+con su resiliencia). Las métricas de estructura (grado medio, densidades, eficiencia relativa
+y diámetro) se calculan en el subgrafo de cada distrito, así que incluyen un efecto de borde;
+el clustering se calcula en la red conjunta y se promedia por distrito, y el porcentaje sin
+<code>maxspeed</code> cuenta las aristas descargadas de cada distrito. Las filas que se comparan (grado
+medio, densidades, eficiencia relativa, clustering y faltantes) están normalizadas por área,
+por número de nodos o por número de aristas. Los nodos descargados y el diámetro en metros, en
+cambio, son magnitudes absolutas: muestran la escala de cada distrito y no se comparan como
+indicadores de calidad de la red.</p><div class="junto"><p><em>Tabla 1.</em> Métricas por distrito.</p><table>
 <thead>
 <tr>
 <th>Métrica</th>
@@ -286,12 +292,18 @@ normalizadas por área o por número de nodos.</p><div class="junto"><p><em>Tabl
 <td>26.9</td>
 </tr>
 </tbody>
-</table></div><p>Fuente: elaboración propia con datos de OSM (<code>reports/tabla_distritos.csv</code>).</p><p>Surquillo tiene la trama más densa, 171.7 intersecciones por km², de manzanas pequeñas y con el
+</table></div><p>Fuente: elaboración propia con datos de OSM (<code>reports/tabla_distritos.csv</code> y <code>notebooks/02</code>–<code>04</code>).</p><p>Surquillo tiene la trama más densa, 171.7 intersecciones por km², de manzanas pequeñas y con el
 menor clustering. Barranco es el menos denso y el menos eficiente: su red, limitada por el
 acantilado y la quebrada de Armendáriz, alcanza una eficiencia relativa de solo 0.62. Miraflores es el más eficiente, con
 0.684, y el de mayor closeness media
 (2.171 en Barranco frente a 3.08 en Miraflores, en unidades de
-\(10^{-4}\,\text{m}^{-1}\)): ocupa el centro del área y tiene todo más cerca.</p><div class="junto"><h2>4.2 Corredores críticos</h2><p>La betweenness por longitud y por tiempo ordena la red de forma parecida: la correlación de
+\(10^{-4}\,\text{m}^{-1}\)): ocupa el centro del área y es, en promedio, el más accesible desde
+el resto de la red.</p><p>La centralidad de grado y el PageRank, en cambio, casi no separan a los distritos. La primera
+es proporcional al grado, que en una red vial plana está acotado y se concentra en tres o
+cuatro calles por intersección. El PageRank medio es \(1/N\) por construcción, porque los
+valores suman 1, y los promedios distritales apenas se apartan de ese valor (salida de la
+celda de métricas locales de <code>notebooks/04</code>). Ninguna de las dos distingue corredores
+críticos: para eso hace falta una medida basada en rutas, como la betweenness (sección 4.2).</p><div class="junto"><h2>4.2 Corredores críticos</h2><p>La betweenness por longitud y por tiempo ordena la red de forma parecida: la correlación de
 Spearman es 0.811 en los nodos y 0.81 en las aristas. Pero en el extremo superior, que es
 lo que define un corredor crítico, los conjuntos difieren: el 5 % de aristas más altas por
 longitud y por tiempo solo comparte un índice de Jaccard de 0.298. El Mapa 1 lo muestra. Por longitud, el flujo

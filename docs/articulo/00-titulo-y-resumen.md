@@ -1,6 +1,6 @@
 # Corredores críticos de flujo potencial en la red vial de Miraflores, San Isidro, Surquillo y Barranco (Lima): centralidad de intermediación, modelos nulos y cortes de vía con OpenStreetMap
 
-**Autores:** Dayana Gomez, Jose Villanueva y Jorge. Universidad Peruana de Ciencias Aplicadas
+**Autores:** Dayana Kety Gómez Rodriguez, José Javier Villanueva Aramburú y Jorge Rolando Garcia Roca. Universidad Peruana de Ciencias Aplicadas
 (UPC), Escuela de Ciencias de la Computación. Curso Complex Networks (1ACC0202), periodo
 2026-2.
 

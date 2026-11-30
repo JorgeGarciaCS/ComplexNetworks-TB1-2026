@@ -27,11 +27,16 @@ intersecciones mide 10 581 m <!-- CIFRA: red.diametro_m = 10581 --> y atraviesa 
 casi no hay triángulos.
 
 La Tabla 1 compara los distritos (el Mapa 3, en la sección 4.4, lo resume en coropletas junto
-con su resiliencia). Cada métrica se calcula en el subgrafo del
-distrito, así que incluye un efecto de borde, pero la comparación es válida porque todas están
-normalizadas por área o por número de nodos.
+con su resiliencia). Las métricas de estructura (grado medio, densidades, eficiencia relativa
+y diámetro) se calculan en el subgrafo de cada distrito, así que incluyen un efecto de borde;
+el clustering se calcula en la red conjunta y se promedia por distrito, y el porcentaje sin
+`maxspeed` cuenta las aristas descargadas de cada distrito. Las filas que se comparan (grado
+medio, densidades, eficiencia relativa, clustering y faltantes) están normalizadas por área,
+por número de nodos o por número de aristas. Los nodos descargados y el diámetro en metros, en
+cambio, son magnitudes absolutas: muestran la escala de cada distrito y no se comparan como
+indicadores de calidad de la red.
 
-*Tabla 1.* Métricas por distrito (subgrafo de cada distrito).
+*Tabla 1.* Métricas por distrito.
 
 | Métrica | Miraflores | San Isidro | Surquillo | Barranco |
 |---|---|---|---|---|
@@ -44,7 +49,7 @@ normalizadas por área o por número de nodos.
 | Clustering medio | 0.0535 <!-- CIFRA: red.clustering.miraflores = 0.0535 --> | 0.0522 <!-- CIFRA: red.clustering.san_isidro = 0.0522 --> | 0.0281 <!-- CIFRA: red.clustering.surquillo = 0.0281 --> | 0.0392 <!-- CIFRA: red.clustering.barranco = 0.0392 --> |
 | Aristas sin `maxspeed` (%) | 18.1 <!-- CIFRA: pct.sin_maxspeed.miraflores = 18.1 --> | 13.0 <!-- CIFRA: pct.sin_maxspeed.san_isidro = 13.0 --> | 47.9 <!-- CIFRA: pct.sin_maxspeed.surquillo = 47.9 --> | 26.9 <!-- CIFRA: pct.sin_maxspeed.barranco = 26.9 --> |
 
-Fuente: elaboración propia con datos de OSM (`reports/tabla_distritos.csv`).
+Fuente: elaboración propia con datos de OSM (`reports/tabla_distritos.csv` y `notebooks/02`–`04`).
 
 Surquillo tiene la trama más densa, 171.7 intersecciones por km²
 <!-- CIFRA: red.densidad_intersecciones.surquillo = 171.7 -->, de manzanas pequeñas y con el
@@ -54,7 +59,15 @@ acantilado y la quebrada de Armendáriz, alcanza una eficiencia relativa de solo
 0.684 <!-- CIFRA: red.eficiencia_relativa.miraflores = 0.684 -->, y el de mayor closeness media
 (2.171 <!-- CIFRA: red.closeness_media.barranco = 2.171 --> en Barranco frente a 3.08
 <!-- CIFRA: red.closeness_media.miraflores = 3.08 --> en Miraflores, en unidades de
-$10^{-4}\,\text{m}^{-1}$): ocupa el centro del área y tiene todo más cerca.
+$10^{-4}\,\text{m}^{-1}$): ocupa el centro del área y es, en promedio, el más accesible desde
+el resto de la red.
+
+La centralidad de grado y el PageRank, en cambio, casi no separan a los distritos. La primera
+es proporcional al grado, que en una red vial plana está acotado y se concentra en tres o
+cuatro calles por intersección. El PageRank medio es $1/N$ por construcción, porque los
+valores suman 1, y los promedios distritales apenas se apartan de ese valor (salida de la
+celda de métricas locales de `notebooks/04`). Ninguna de las dos distingue corredores
+críticos: para eso hace falta una medida basada en rutas, como la betweenness (sección 4.2).
 
 ## 4.2 Corredores críticos
 

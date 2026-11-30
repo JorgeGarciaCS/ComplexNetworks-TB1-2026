@@ -16,9 +16,9 @@ carpeta), manda el enunciado y se corrige este archivo.
 - **Pregunta de investigación:** ¿qué intersecciones y segmentos concentran el flujo
   potencial y cuánto coinciden con las vías arteriales de OSM?
 - **Equipo y qué defiende cada uno:**
-  - Jorge: datos (área ampliada, descarga, calidad y faltantes).
-  - Jose Villanueva: centralidad (betweenness, métricas globales y locales, modelo nulo).
-  - Dayana Gomez: robustez y cartografía (simulación de cortes y mapas).
+  - Jorge Rolando Garcia Roca: datos (área ampliada, descarga, calidad y faltantes).
+  - José Javier Villanueva Aramburú: centralidad (betweenness, métricas globales y locales, modelo nulo).
+  - Dayana Kety Gómez Rodriguez: robustez y cartografía (simulación de cortes y mapas).
   - Artículo y video: entre los tres; cada uno escribe y presenta su parte.
 - **Rúbrica:** Datos 15 % · Rigor de red 30 % · Cartografía 15 % · Interpretación 20 % ·
   Reproducibilidad 10 % · Comunicación 10 %.

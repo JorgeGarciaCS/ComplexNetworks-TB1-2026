@@ -5,7 +5,7 @@ Trabajo Final de **Complex Networks** (1ACC0202), UPC 2026-2. Tema 2 del enuncia
 el **flujo potencial** de la red vial vehicular mediante centralidad de intermediación, y
 contrastarlos con las vías arteriales de OpenStreetMap.
 
-**Equipo:** Dayana Gomez, Jose Villanueva y Jorge.
+**Equipo:** Dayana Kety Gómez Rodriguez, José Javier Villanueva Aramburú y Jorge Rolando Garcia Roca.
 
 **Entregables:** artículo científico en [`docs/articulo/articulo.pdf`](docs/articulo/articulo.pdf)
 (fuente en `docs/articulo/00`–`08`), mapas en `docs/img/` y video de la exposición (enlace en

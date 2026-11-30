@@ -29,8 +29,8 @@ artículo en `docs/articulo/articulo.pdf`.
 
 **En pantalla:** `README.md`, en la sección "La red en cifras".
 
-Hola, somos Dayana Gomez, Jose Villanueva y Jorge, y este es nuestro trabajo final de Complex
-Networks sobre centralidad y corredores críticos de la red vial. Partimos de una pregunta
+Hola, somos Dayana Kety Gómez Rodriguez, José Javier Villanueva Aramburú y Jorge Rolando Garcia Roca,
+y este es nuestro trabajo final de Complex Networks sobre centralidad y corredores críticos de la red vial. Partimos de una pregunta
 concreta: en la red vehicular de cuatro distritos de Lima, ¿qué intersecciones y qué tramos
 concentran el flujo potencial, y cuánto coinciden con las vías que OpenStreetMap declara
 arteriales? Mirar el mapa no basta, porque una avenida ancha no siempre es la que más rutas

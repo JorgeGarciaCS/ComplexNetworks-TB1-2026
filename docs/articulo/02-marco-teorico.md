@@ -34,8 +34,9 @@ restringen la topología (Barthélemy, 2011). Tres consecuencias guían este tra
   (2001). En una red vial mide **flujo potencial**: cuánto se usaría un elemento si cada
   intersección enviara un viaje a cada otra por la ruta más corta (Crucitti et al., 2006). No
   equivale a tráfico observado, que depende de la demanda real.
-- **Cercanía (closeness).** Inversa de la distancia media de un nodo al resto: alta en los
-  nodos desde los que todo queda cerca.
+- **Cercanía (closeness).** Inversa de la distancia media entre un nodo y el resto: alta en
+  los nodos más cercanos al resto de la red. En el grafo dirigido se usan, como hace NetworkX,
+  las distancias **hacia** el nodo, así que mide lo accesible que es llegar a él desde el resto.
 - **PageRank.** Probabilidad estacionaria de un caminante aleatorio que sigue las aristas
   dirigidas; en una red vial refleja la accesibilidad por los sentidos de circulación.
 - **Centralidad de grado.** $k_i/(N-1)$, la más local.

@@ -48,8 +48,8 @@ Las imágenes están en `docs/img/`. Las cifras de cada diapositiva son las del 
 
 ### 1. Pregunta y motivación · Jorge · 0:00–0:45 · D1–D2
 
-Buenos días. Somos Dayana Gomez, Jose Villanueva y Jorge, y trabajamos el tema de centralidad
-y corredores críticos de la red vial. Nuestra pregunta es: ¿qué intersecciones y qué tramos
+Buenos días. Somos Dayana Kety Gómez Rodriguez, José Javier Villanueva Aramburú y Jorge Rolando Garcia Roca,
+y trabajamos el tema de centralidad y corredores críticos de la red vial. Nuestra pregunta es: ¿qué intersecciones y qué tramos
 concentran el flujo potencial de la red vehicular de cuatro distritos de Lima, y cuánto
 coinciden con las vías que OpenStreetMap declara arteriales? Ojo con una palabra: hablamos de
 **flujo potencial**, es decir, cuánto se usaría un tramo si cada intersección enviara un viaje
