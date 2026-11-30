@@ -128,6 +128,8 @@ artículo. No se citan cifras de resultados aquí: van ancladas en el artículo.
   eficiencia global relativa a la red intacta (grafo dirigido, `length`, misma definición que
   en `04`), estimada con una muestra fija de orígenes con error declarado, y el componente
   fuertemente conexo gigante. Se repite por distrito.
+- **Puntos únicos de falla:** un puente (teoría de grafos) es **no trivial** si su remoción
+  aísla al menos 10 nodos; los demás son el último tramo de una calle sin salida.
 - **Alternativas:** remover nodos, o recalcular la betweenness tras cada corte (ataque
   adaptativo).
 - **Por qué:** un corte de vía cierra tramos, no intersecciones completas. Recalcular la

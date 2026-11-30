@@ -103,13 +103,14 @@ de Armendáriz limitan sus accesos.
 Ahora el centro del trabajo. Calculamos la betweenness exacta, sin muestreo, de
 intersecciones y de tramos, con dos pesos: la distancia y el tiempo de viaje. En este mapa, a
 la izquierda por distancia y a la derecha por tiempo. Los dos rankings se parecen en conjunto,
-con una correlación de Spearman de 0.811 <!-- CIFRA: corr.spearman_nodos = 0.811 -->, pero en la
+con una correlación de Spearman de 0.811 <!-- CIFRA: corr.spearman_nodos = 0.811 --> en las intersecciones y de
+0.81 <!-- CIFRA: corr.spearman_aristas = 0.81 --> en los tramos, pero en la
 cima difieren: el 5 % de tramos más críticos con cada peso solo comparte un índice de Jaccard
 de 0.298 <!-- CIFRA: corr.jaccard_aristas.q5 = 0.298 -->. Se ve en el mapa: por distancia, el
 flujo se reparte entre muchas avenidas paralelas; por tiempo, se concentra en las vías rápidas,
 como la Vía Expresa y Tomás Marsano.
 
-En esta tabla están las intersecciones con más intermediación: todas sobre la avenida Angamos,
+En esta tabla están las intersecciones con más intermediación: las cuatro primeras, sobre la avenida Angamos,
 en sus cruces con Tomás Marsano, la Vía Expresa y Arequipa. Y en este segundo mapa las
 comparamos con la jerarquía de OSM: el 80.7 % <!-- CIFRA: top.pct_arterial_aristas = 80.7 --> de
 los tramos críticos son arteriales, en rojo, cuando en toda la red solo lo son el 27.1 %
@@ -127,7 +128,8 @@ clínicas suelen estar en calles locales, no en el cruce de dos avenidas.
 Para saber qué rasgos se deben al trazado y no al tamaño, comparamos con dos modelos nulos:
 una grilla regular y un grafo aleatorio espacial con los mismos nodos y el mismo número de
 aristas, con 30 realizaciones <!-- CIFRA: nulo.R = 30 -->. La red real es más eficiente que el
-aleatorio, 0.8099 <!-- CIFRA: nulo.real.eficiencia_relativa = 0.8099 --> frente a 0.7516
+aleatorio, en su versión no dirigida, 0.8099 <!-- CIFRA: nulo.real.eficiencia_relativa = 0.8099 -->
+frente a 0.7516
 <!-- CIFRA: nulo.aleatorio.eficiencia_relativa.media = 0.7516 -->, y tiene unas cuatro veces menos
 clustering, porque las manzanas son de cuatro lados, no triángulos. Y supera ligeramente a la
 grilla gracias a sus diagonales y sus vías rápidas. Dayana sigue con la resiliencia.

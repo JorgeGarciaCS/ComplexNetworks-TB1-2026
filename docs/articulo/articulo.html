@@ -27,7 +27,7 @@ Barranco como un solo grafo dirigido y ponderado de 26.52 km²:
 interés. Calculamos de forma exacta la betweenness de nodos y de
 aristas por longitud y por tiempo de viaje, métricas globales y locales por distrito, una
 comparación con dos modelos nulos espaciales y una simulación de cortes de vía. Ambos rankings
-de betweenness coinciden en lo grueso (Spearman 0.811),
+de betweenness coinciden en lo grueso (Spearman 0.811 en nodos),
 pero solo comparten una parte de sus segmentos críticos. El 80.7 % de los segmentos críticos por longitud son
 arteriales, frente al 27.1 % de la red, y
 el eje de la avenida Angamos con la Vía Expresa y Tomás Marsano concentra las intersecciones de
@@ -132,7 +132,7 @@ la red con <code>ox.graph_from_polygon</code> sobre la <strong>unión</strong> d
 los sentidos de circulación (D2). Los datos son de OpenStreetMap (OpenStreetMap contributors,
 2026) y tienen fecha 2026-11-29T18:38:47Z (marca <code>timestamp_osm_base</code> de Overpass)
 y se procesaron con OSMnx 2.1.1. La consulta exacta está
-en el Anexo 8.</p><p><strong>Grafo obtenido.</strong> Con <code>simplify=True</code>, el grafo tiene 3 973 nodos
+en el Anexo A (sección 8).</p><p><strong>Grafo obtenido.</strong> Con <code>simplify=True</code>, el grafo tiene 3 973 nodos
 y 8 053 aristas. La simplificación fusiona los nodos que solo
 describen la geometría de una calle: la misma consulta sin simplificar tenía 16 926 nodos, así que se eliminó el 76.5 % de los nodos y el 65.0 % de las aristas (D1b).</p><p><strong>Valores faltantes.</strong> Al 24.1 % de las aristas les falta
 <code>maxspeed</code>, al 31.9 % <code>lanes</code> y al 5.2 % <code>name</code>. La completitud varía mucho por distrito: Surquillo
@@ -488,7 +488,7 @@ como Berlín o 28 de Julio en Miraflores, o Juan de Arona en San Isidro, que la 
 OSM no destaca pero que en la estructura de rutas cumplen una función de corredor. Ese es el
 aporte del análisis de red frente a la lectura del mapa: señala tramos que conviene vigilar
 aunque no figuren como avenidas principales.</p></div><p>El <strong>peso</strong> cambia la respuesta más de lo que sugiere la correlación global. Los rankings por
-longitud y por tiempo se parecen en conjunto (Spearman 0.811),
+longitud y por tiempo se parecen en conjunto (Spearman 0.811 en nodos y 0.81 en aristas),
 pero comparten pocos segmentos en el extremo superior (Jaccard 0.298 en el top 5 %). La ruta más rápida canaliza el
 flujo hacia las vías de mayor velocidad (el porcentaje arterial sube al 94.7 %), mientras que la ruta más corta lo reparte
 entre calles paralelas. Un corredor que es crítico con los dos pesos es un candidato más
@@ -609,7 +609,10 @@ https://doi.org/10.1068/b32045</p><p>SciPy developers. (s. f.). <em>SciPy: Funda
 <li><strong>Versiones:</strong> OSMnx 2.1.1, NetworkX 3.7, GeoPandas 1.2.0,
   Shapely 2.2.0, NumPy 2.5.5,
   pandas 3.1.1, Matplotlib 3.11.2 y Rtree 1.4.1.
-  El entorno completo está en <code>requirements.txt</code> y se instala con uv.</li>
+  Las dependencias directas, con versión exacta, están en <code>requirements.txt</code>, y el árbol
+  completo, en <code>requirements-lock.txt</code>; se instalan con uv.</li>
+<li><strong>Datos congelados:</strong> las respuestas de Overpass usadas están versionadas en <code>data/cache/</code>,
+  así que <code>01</code> se vuelve a ejecutar sin red y con los mismos datos.</li>
 <li><strong>Ejecución:</strong> <code>python scripts/ejecutar_todo.py --desde 02</code> reproduce todo el análisis desde
   los datos guardados, sin consultar OSM; <code>python scripts/ejecutar_todo.py</code> incluye la
   descarga. <code>python scripts/check_cifras.py</code> comprueba que cada cifra de este artículo coincida

@@ -14,7 +14,7 @@ aporte del análisis de red frente a la lectura del mapa: señala tramos que con
 aunque no figuren como avenidas principales.
 
 El **peso** cambia la respuesta más de lo que sugiere la correlación global. Los rankings por
-longitud y por tiempo se parecen en conjunto (Spearman 0.811 <!-- CIFRA: corr.spearman_nodos = 0.811 -->),
+longitud y por tiempo se parecen en conjunto (Spearman 0.811 <!-- CIFRA: corr.spearman_nodos = 0.811 --> en nodos y 0.81 <!-- CIFRA: corr.spearman_aristas = 0.81 --> en aristas),
 pero comparten pocos segmentos en el extremo superior (Jaccard 0.298
 <!-- CIFRA: corr.jaccard_aristas.q5 = 0.298 --> en el top 5 %). La ruta más rápida canaliza el
 flujo hacia las vías de mayor velocidad (el porcentaje arterial sube al 94.7 %

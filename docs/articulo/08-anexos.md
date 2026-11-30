@@ -26,7 +26,10 @@
   Shapely 2.2.0 <!-- CIFRA: version.shapely = 2.2.0 -->, NumPy 2.5.5 <!-- CIFRA: version.numpy = 2.5.5 -->,
   pandas 3.1.1 <!-- CIFRA: version.pandas = 3.1.1 -->, Matplotlib 3.11.2
   <!-- CIFRA: version.matplotlib = 3.11.2 --> y Rtree 1.4.1 <!-- CIFRA: version.rtree = 1.4.1 -->.
-  El entorno completo está en `requirements.txt` y se instala con uv.
+  Las dependencias directas, con versión exacta, están en `requirements.txt`, y el árbol
+  completo, en `requirements-lock.txt`; se instalan con uv.
+- **Datos congelados:** las respuestas de Overpass usadas están versionadas en `data/cache/`,
+  así que `01` se vuelve a ejecutar sin red y con los mismos datos.
 - **Ejecución:** `python scripts/ejecutar_todo.py --desde 02` reproduce todo el análisis desde
   los datos guardados, sin consultar OSM; `python scripts/ejecutar_todo.py` incluye la
   descarga. `python scripts/check_cifras.py` comprueba que cada cifra de este artículo coincida

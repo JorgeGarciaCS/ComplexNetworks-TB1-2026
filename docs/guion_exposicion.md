@@ -38,7 +38,7 @@ Las imágenes están en `docs/img/`. Las cifras de cada diapositiva son las del 
 | D6 | Corredores: longitud frente a tiempo | `mapa1_corredores_aristas.png` · Spearman y Jaccard |
 | D7 | Corredores frente a la jerarquía de OSM | `mapa2_arteriales_vs_criticos.png` · % arterial del top frente a la red · las 3 primeras intersecciones (Tabla 2) |
 | D8 | Modelo nulo | Tabla 3 resumida: red real, grilla y aleatorio espacial (clustering, eficiencia, circuity de rutas) |
-| D9 | Cortes de vía | `fig_curvas_cortes.png` · 10.7 % frente a 15.3 % |
+| D9 | Cortes de vía | `fig_curvas_cortes.png` · 10.7 % <!-- CIFRA: cortes.f_mitad.dirigido = 10.7 --> frente a 15.3 % <!-- CIFRA: cortes.f_mitad.aleatorio.media = 15.3 --> |
 | D10 | Resiliencia por distrito | `mapa3_comparativo_distritos.png` (panel inferior derecho) o Tabla 4 |
 | D11 | Puntos únicos de falla | `mapa4_cortes_puentes_poi.png` · puentes totales y no triviales |
 | D12 | Discusión y limitaciones | 4 viñetas: territorio, teoría, OSM, efectos de borde |
@@ -100,13 +100,14 @@ limitan el acantilado y la quebrada.
 
 Ahora el centro del trabajo. Calculamos la betweenness exacta, sin muestreo, de nodos y de
 tramos, con dos pesos: la distancia y el tiempo de viaje. Los dos rankings se parecen en
-conjunto, con una correlación de Spearman de 0.811 <!-- CIFRA: corr.spearman_nodos = 0.811 -->,
+conjunto, con una correlación de Spearman de 0.811 <!-- CIFRA: corr.spearman_nodos = 0.811 --> en las intersecciones y de
+0.81 <!-- CIFRA: corr.spearman_aristas = 0.81 --> en los tramos,
 pero en la cima difieren: el 5 % de tramos más críticos por distancia y por tiempo solo
 comparte un índice de Jaccard de 0.298 <!-- CIFRA: corr.jaccard_aristas.q5 = 0.298 -->. En el
 mapa se ve por qué: por distancia, el flujo se reparte entre muchas avenidas paralelas; por
 tiempo, se concentra en las vías rápidas, como la Vía Expresa y Tomás Marsano.
 
-Las intersecciones con más intermediación están sobre la avenida Angamos, en sus cruces con
+Las cuatro intersecciones con más intermediación están sobre la avenida Angamos, en sus cruces con
 Tomás Marsano, la Vía Expresa y Arequipa. Comparando con OSM, el 80.7 %
 <!-- CIFRA: top.pct_arterial_aristas = 80.7 --> de los tramos críticos son arteriales, cuando en
 toda la red solo lo son el 27.1 % <!-- CIFRA: top.pct_arterial_base_aristas = 27.1 -->. O sea,
@@ -119,7 +120,8 @@ centralidad; la correlación es prácticamente cero, 0.002 <!-- CIFRA: corr.spea
 
 Para saber qué se debe al trazado, comparamos con dos modelos nulos del mismo tamaño: una
 grilla regular y un grafo aleatorio espacial con los mismos nodos y aristas. La red real es más
-eficiente que el aleatorio, 0.8099 <!-- CIFRA: nulo.real.eficiencia_relativa = 0.8099 --> frente
+eficiente que el aleatorio, en su versión no dirigida, 0.8099
+<!-- CIFRA: nulo.real.eficiencia_relativa = 0.8099 --> frente
 a 0.7516 <!-- CIFRA: nulo.aleatorio.eficiencia_relativa.media = 0.7516 -->, y tiene cuatro veces
 menos clustering, porque las manzanas son de cuatro lados, no triángulos. Y supera levemente a
 la grilla gracias a sus diagonales y vías rápidas. Dayana sigue con la resiliencia.

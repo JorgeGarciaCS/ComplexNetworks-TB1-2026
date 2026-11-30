@@ -22,7 +22,7 @@ los sentidos de circulación (D2). Los datos son de OpenStreetMap (OpenStreetMap
 2026) y tienen fecha 2026-11-29T18:38:47Z
 <!-- CIFRA: datos.fecha_osm = 2026-11-29T18:38:47Z --> (marca `timestamp_osm_base` de Overpass)
 y se procesaron con OSMnx 2.1.1 <!-- CIFRA: version.osmnx = 2.1.1 -->. La consulta exacta está
-en el Anexo 8.
+en el Anexo A (sección 8).
 
 **Grafo obtenido.** Con `simplify=True`, el grafo tiene 3 973 nodos <!-- CIFRA: red.nodos = 3973 -->
 y 8 053 aristas <!-- CIFRA: red.aristas = 8053 -->. La simplificación fusiona los nodos que solo

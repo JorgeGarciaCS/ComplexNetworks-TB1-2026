@@ -8,19 +8,20 @@ on:
 
 jobs:
   cifras:
-    # Obligatorio: solo lee Markdown y reports/cifras.json, sin dependencias.
+    # Obligatorio: solo biblioteca estándar (cifras, notebooks ejecutados y hashes de data/).
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: python scripts/check_cifras.py --autoprueba
       - run: python scripts/check_cifras.py
+      - run: python scripts/verificar_sin_ejecutar.py
 
   notebooks:
-    # Opcional: ejecuta 02 → último desde el .graphml guardado (sin volver a descargar la red;
-    # 03 aún consulta Overpass por los POI).
+    # Opcional: ejecuta 02 → último desde los datos guardados en data/, sin consultar OSM
+    # (solo 01 descarga, y además usa la caché versionada de data/cache/).
     # Si falla por el entorno, no bloquea el merge.
     runs-on: ubuntu-latest
     continue-on-error: true
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
       - run: python scripts/ejecutar_todo.py --desde 02

@@ -15,7 +15,7 @@ Barranco como un solo grafo dirigido y ponderado de 26.52 km² <!-- CIFRA: area.
 interés <!-- CIFRA: red.pois = 349 -->. Calculamos de forma exacta la betweenness de nodos y de
 aristas por longitud y por tiempo de viaje, métricas globales y locales por distrito, una
 comparación con dos modelos nulos espaciales y una simulación de cortes de vía. Ambos rankings
-de betweenness coinciden en lo grueso (Spearman 0.811 <!-- CIFRA: corr.spearman_nodos = 0.811 -->),
+de betweenness coinciden en lo grueso (Spearman 0.811 <!-- CIFRA: corr.spearman_nodos = 0.811 --> en nodos),
 pero solo comparten una parte de sus segmentos críticos. El 80.7 %
 <!-- CIFRA: top.pct_arterial_aristas = 80.7 --> de los segmentos críticos por longitud son
 arteriales, frente al 27.1 % <!-- CIFRA: top.pct_arterial_base_aristas = 27.1 --> de la red, y

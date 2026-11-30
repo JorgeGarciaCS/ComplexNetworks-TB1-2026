@@ -37,10 +37,10 @@ Archivos en `data/` con prefijo `lima4_`; tablas en `reports/`.
 | `01_descarga_osm` | OSM | `drive.graphml`/`.gpkg`, `distritos.gpkg`, `pois.gpkg`, `metadata_descarga.json` | Descarga (unión de los 4 distritos, `simplify=True`), `assert` de tamaño, fecha, consultas y versiones |
 | `02_limpieza_y_proyeccion` | `drive.graphml`, `distritos.gpkg` | `drive_proj.graphml` | EPSG:32718, `distrito`, faltantes, sin `busway` (D12), SCC gigante (D10), `travel_time` (D6) |
 | `03_capas_poi` | `drive_proj`, `pois.gpkg` | `drive_poi.graphml` | POI por categoría y `poi_count` |
-| `04_eda_metricas_globales` | `drive_poi`, `distritos.gpkg` | `tabla_distritos.csv` | Métricas globales y locales por distrito (T5) |
+| `04_eda_metricas_globales` | `drive_poi`, `distritos.gpkg` | `tabla_distritos.csv`, `fig_distribucion_grado.png` | Métricas globales y locales por distrito (T5) |
 | `05_centralidades_corredores` | `drive_poi` | `drive_centralities.graphml`, `top5_*.csv` | Betweenness exacta de nodos y aristas por longitud y tiempo, ranking y contrastes (T4, T6) |
 | `07_modelo_nulo` | `drive_poi`, `distritos.gpkg` | `modelo_nulo.csv` | Grilla y grafo aleatorio espacial (T7) |
-| `08_cortes` | `drive_centralities` | `curvas_cortes.csv`, `puentes.csv`, `resiliencia_distritos.csv` | Cortes aleatorios y dirigidos, puentes (T8) |
+| `08_cortes` | `drive_centralities` | `curvas_cortes.csv`, `puentes.csv`, `resiliencia_distritos.csv`, `fig_curvas_cortes.png` | Cortes aleatorios y dirigidos, puentes (T8) |
 | `09_cartografia` | `drive_centralities`, `distritos.gpkg`, `pois.gpkg`, `reports/*.csv` | `docs/img/mapa1`–`mapa4` | 4 mapas con escala, norte y leyenda (T9) |
 
 Un notebook nuevo va con el número siguiente y se añade a esta tabla. Cuando un notebook

@@ -1,4 +1,5 @@
-# Entorno completo y exacto con el que se ejecutó el TF (uv pip freeze, Python 3.13).
+# Entorno completo y exacto con el que se ejecutó el TF (uv pip freeze de un entorno limpio
+# instalado solo desde requirements.txt, Python 3.13). pywinpty solo se instala en Windows.
 # Instalación exacta: uv pip install -r requirements-lock.txt
 anyio==4.16.0
 argon2-cffi==25.1.0
@@ -85,7 +86,7 @@ pyparsing==3.3.3
 pyproj==3.8.0
 python-dateutil==4.0.0
 python-json-logger==4.2.0
-pywinpty==3.1.2
+pywinpty==3.1.2 ; sys_platform == "win32"
 pyyaml==6.0.4
 pyzmq==27.3.0
 referencing==0.37.0
@@ -96,7 +97,6 @@ rfc3987-syntax==1.1.0
 rpds-py==2026.9.1
 rtree==1.4.1
 scipy==1.18.1
-seaborn==0.13.2
 send2trash==2.2.0
 shapely==2.2.0
 six==1.17.0
