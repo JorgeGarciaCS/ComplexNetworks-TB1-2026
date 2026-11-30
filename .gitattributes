@@ -1,0 +1,4 @@
+# Los datos se versionan byte a byte: data/MANIFEST.sha256 depende de ello
+data/** -text
+*.gpkg binary
+*.png binary

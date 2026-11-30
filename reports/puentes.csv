@@ -1,0 +1,156 @@
+u,v,nodos_aislados,calle,tipo,puente_osm,distrito
+263935843,12889311141,17,Avenida General Recavarren,residential,False,surquillo
+12889311141,12889311140,13,Plaza de la Composición,residential,False,surquillo
+1759428255,12889311178,9,Plaza de la Volumetría,residential,False,surquillo
+12889311174,12907523476,5,Plaza de la Composición / Plaza de la Integración,residential,False,surquillo
+12889311178,12889291103,5,Plaza de la Volumetría,residential,False,surquillo
+12889291103,12889291106,4,Plaza de la Volumetría,residential,False,surquillo
+12819782339,12819782338,3,(sin nombre),residential,False,miraflores
+288794170,386142895,3,Calle Miguel Aljovín,residential,False,miraflores
+12889311141,387412395,3,Avenida General Recavarren,residential,False,surquillo
+678989825,9144372955,3,Jirón Arica,residential,False,barranco
+1192959994,12833814304,3,Jirón Domeyer,residential,False,barranco
+12889311178,12889311179,3,Pasaje de la Antropometría,residential,False,surquillo
+12889291106,12889311135,3,Plaza de la Volumetría,residential,False,surquillo
+12889311143,12889311174,3,Plaza de la Integración,residential,False,surquillo
+440194605,3454272245,3,El Cedro,living_street,False,surquillo
+2073408906,2073408905,2,(sin nombre),living_street,False,san_isidro
+434289247,434289248,2,Jirón Franklin Roosevelt,tertiary,False,barranco
+9144372955,678989864,2,Jirón Arica,residential,False,barranco
+108056663,1431652861,1,Calle La Habana,residential,False,san_isidro
+4337472733,4337472734,1,(sin nombre),living_street,False,san_isidro
+262909216,1431652468,1,Río de la Plata,residential,False,san_isidro
+4337472752,4337472753,1,(sin nombre),living_street,False,san_isidro
+12819782344,12819782340,1,(sin nombre),residential,False,miraflores
+4332539138,4376564151,1,(sin nombre),living_street,False,miraflores
+12356479710,12356479709,1,(sin nombre),living_street,False,san_isidro
+10943210313,12396251440,1,(sin nombre),residential,False,miraflores
+1584230586,1584230587,1,Pasaje Paraíso,residential,False,miraflores
+12435689286,12820425171,1,(sin nombre),residential,False,san_isidro
+12435689288,12435689287,1,(sin nombre),residential,False,san_isidro
+4347929221,4347929222,1,(sin nombre),living_street,False,san_isidro
+2791690104,12362039929,1,(sin nombre),living_street,False,san_isidro
+262728031,4343336994,1,(sin nombre),living_street,False,san_isidro
+262728031,4343336995,1,(sin nombre),living_street,False,san_isidro
+10941570201,12358843687,1,(sin nombre),living_street,False,san_isidro
+262728027,4503111432,1,Calle José Gómez,living_street,False,san_isidro
+12830166235,12830166234,1,(sin nombre),residential,False,san_isidro
+263373543,263373544,1,Calle Punta Negra,residential,False,san_isidro
+4506898766,4506898767,1,(sin nombre),living_street,False,miraflores
+263931366,10941536014,1,Calle San Lorenzo,residential,False,surquillo
+4551548397,12889311154,1,Pasaje Recabarraca,residential,False,surquillo
+5481415968,12823562617,1,(sin nombre),residential,False,surquillo
+5481388272,12889311139,1,Plaza Recavarren,residential,False,surquillo
+263614506,263614686,1,Pasaje Tello,residential,False,miraflores
+108188430,4332510961,1,(sin nombre),living_street,False,miraflores
+263638414,12365956987,1,Calle Gonzales Prada,residential,False,barranco
+263923810,3454414676,1,Calle José Sabogal,residential,False,miraflores
+263923139,3245705971,1,Calle A. Angulo,residential,False,miraflores
+1759671812,6083711824,1,Calle Carlos Valderrama,living_street,False,surquillo
+263923327,386146220,1,Calle Augusto Angulo,residential,False,miraflores
+1837245629,4346171737,1,Calle Gonzales Prada,residential,False,barranco
+263111213,4341481209,1,(sin nombre),residential,False,san_isidro
+10964572513,10964572512,1,(sin nombre),living_street,False,san_isidro
+6051803599,10723843296,1,(sin nombre),living_street,False,miraflores
+4384632876,10057133954,1,(sin nombre),living_street,False,miraflores
+4081359601,4081359600,1,Calle Tarata,residential,False,miraflores
+263633925,12814386231,1,(sin nombre),residential,False,miraflores
+4186491772,12394670272,1,Pasaje Jorge Arrospide Loyola,residential,False,san_isidro
+262909434,5086806880,1,Avenida Antequera,residential,False,san_isidro
+4148021802,12394169512,1,Pasaje Palmira,living_street,False,san_isidro
+386142895,386142897,1,Calle Miguel Aljovín,residential,False,miraflores
+386142895,386152111,1,Jirón Honduras,residential,False,miraflores
+288794174,386152309,1,Magan y Balta,residential,False,miraflores
+288794179,5850162507,1,Calle Augusto Gildemeister,residential,False,miraflores
+10083100533,4381412264,1,Jirón Alfredo Silva,residential,False,barranco
+4271747832,4345127084,1,Pasaje Tumay,residential,False,barranco
+386148704,386148706,1,Calle Eduardo de Torres Villamonte,residential,False,miraflores
+4170825803,4345043384,1,Jirón Independencia,residential,False,barranco
+4344925246,391018364,1,Jirón Enrique Barrón,residential,False,barranco
+391017682,4271747835,1,Jirón Tumbes,residential,False,barranco
+4271747836,4271747833,1,Jirón Maynas,residential,False,barranco
+4271747839,4345127069,1,Pasaje Salazar,living_street,False,barranco
+590624013,590623976,1,Pasaje El Laurel,residential,False,surquillo
+590623740,590623973,1,Pasaje El Laurel,residential,False,surquillo
+13506032313,13506032312,1,(sin nombre),residential,False,barranco
+391015697,391018142,1,Jirón Soldado Cabada,residential,False,barranco
+1717282343,1949862586,1,Bajada de Baños / Pasaje La Ermita,living_street/residential,False,barranco
+474021515,4042528363,1,Andrea del Sarto,residential,False,surquillo
+434289248,434289249,1,Jirón Franklin Roosevelt,tertiary,False,barranco
+2676306773,4343605734,1,Jirón Octavio Cavero,residential,False,barranco
+1273688762,5437636577,1,Pasaje La Amapola,residential,False,surquillo
+3454368205,3454368204,1,Pasaje La Amapola,residential,False,surquillo
+263923361,263923380,1,Calle 25 de Mayo,residential,False,miraflores
+1273510295,12817679643,1,(sin nombre),residential,False,miraflores
+485612482,485612481,1,Calle Carlos A. Ferreyra U.,residential,False,san_isidro
+11579725736,11579725728,1,(sin nombre),residential,False,surquillo
+263925188,12817679640,1,(sin nombre),residential,False,surquillo
+7479326976,10993927997,1,Pasaje Los Jilgueros,residential,False,surquillo
+263939243,12830158567,1,(sin nombre),residential,False,surquillo
+11579725744,12830158563,1,(sin nombre),residential,False,surquillo
+263112383,12394626363,1,(sin nombre),residential,False,san_isidro
+12435732662,12435732658,1,(sin nombre),residential,False,san_isidro
+1273960126,4444900699,1,Pasaje Pacae,residential,False,surquillo
+3454333966,4444900700,1,Dublín,residential,False,surquillo
+4365511422,4365511423,1,Pérez Esequiel,living_street,False,surquillo
+3454272252,12198078018,1,La Capuchina,residential,False,surquillo
+3454272254,12198078017,1,La Menta,residential,False,surquillo
+1273892520,1273802672,1,(sin nombre),residential,False,surquillo
+3245719709,5437636578,1,Pasaje El Alhelí,residential,False,surquillo
+3454272245,4540611962,1,El Cedro,living_street,False,surquillo
+3454272245,3454272244,1,El Roble Blanco,living_street,False,surquillo
+3454387894,3454387895,1,Pasaje La Malva,residential,False,surquillo
+678989668,1838358314,1,Jirón 28 de Julio,residential,False,barranco
+678989749,678989706,1,Jirón Mariano de los Santos,residential,False,barranco
+12830171517,12830171515,1,(sin nombre),residential,False,san_isidro
+474023105,13324564387,1,Calle Emily Carr,residential,False,surquillo
+7552526134,4547375930,1,Pasaje Olivos,residential,False,surquillo
+3454333940,3454333942,1,Pasaje Eleonor Roosevelt,residential,False,surquillo
+12833814308,12833814306,1,(sin nombre),residential,False,barranco
+678989864,6047450792,1,Jirón Venegas,residential,False,barranco
+11581437401,12834001579,1,(sin nombre),residential,False,barranco
+678989815,6047450793,1,Jirón Venegas,residential,False,barranco
+1194106545,10083071014,1,Jirón Batallón Ayacucho,residential,False,barranco
+12833814304,12833814303,1,(sin nombre),residential,False,barranco
+12833814304,4264094073,1,Jirón Domeyer,residential,False,barranco
+1717282356,4684389805,1,Pasaje Sucre,living_street,False,barranco
+3454333952,7552410379,1,Pasaje Uva,residential,False,surquillo
+4266670802,4266670790,1,(sin nombre),living_street,False,miraflores
+1838358309,4381412278,1,Malecón Mariscal Ramón Castilla,residential,False,barranco
+1348442717,3247349448,1,Pasaje Grau,residential,False,surquillo
+6988158987,457800250,1,Calleo O. Wilde,residential,False,surquillo
+473995046,4365607374,1,Pasaje Indira Ghandi,residential,False,surquillo
+3454333970,13359233996,1,Houssay,residential,False,surquillo
+457800249,3811321965,1,Pasaje Zola,residential,False,surquillo
+10083100522,4345043381,1,Pasaje Hernando de Lavalle,residential,False,barranco
+4381412243,3831532709,1,Pasaje Bresciani,residential,False,barranco
+12823858201,12823854400,1,(sin nombre),residential,False,san_isidro
+11520612819,12362039930,1,(sin nombre),living_street,False,san_isidro
+2073408903,2073408905,1,(sin nombre),living_street,False,san_isidro
+3261271995,3261271996,1,Pasaje Flaubert,residential,False,surquillo
+3454368207,3454368208,1,Pasaje El Alhelí,residential,False,surquillo
+3454272256,3454272257,1,El Parasol,residential,False,surquillo
+10083100521,4345043380,1,Pasaje Pedro Solari,residential,False,barranco
+4148021793,12394169514,1,Pasaje Palmira,living_street,False,san_isidro
+4259473504,4259473505,1,Calle Alomia Robles,residential,False,san_isidro
+4300937032,4300937034,1,Pasaje Los Castaños,living_street,False,san_isidro
+3454291257,4365150113,1,Atenas,residential,False,surquillo
+3454298083,13653130233,1,Pasaje Villarán,living_street/residential,False,surquillo
+3454333943,4365607359,1,Pasaje Golda Meier,residential,False,surquillo
+10748661748,10748661761,1,(sin nombre),unclassified,False,miraflores
+12819782336,12819782338,1,(sin nombre),residential,False,miraflores
+10943210311,12396251439,1,(sin nombre),residential,False,miraflores
+10956701659,10956701657,1,(sin nombre),living_street,False,miraflores
+4345043382,10083100527,1,Calle José Diez Canseco,residential,False,barranco
+12889291105,12889311135,1,Plaza de la Volumetría,residential,False,surquillo
+12889311135,12889311136,1,Plaza de la Volumetría,residential,False,surquillo
+12830166231,12830166232,1,(sin nombre),residential,False,san_isidro
+12819782338,12819782337,1,(sin nombre),residential,False,miraflores
+12889311143,12889311173,1,Plaza de la Integración,residential,False,surquillo
+12889311146,12889311151,1,Plaza de la Composición,residential,False,surquillo
+12889311143,12889311172,1,Plaza de la Integración,residential,False,surquillo
+12889311174,12889311175,1,Plaza de la Integración,residential,False,surquillo
+12889311153,12904016518,1,Plaza de la Composición,residential,False,surquillo
+12889311149,12889311150,1,Plaza de la Composición,residential,False,surquillo
+12889311176,12889311179,1,Plaza de la Proporción,residential,False,surquillo
+12889311179,12889311177,1,Plaza de la Proporción,residential,False,surquillo

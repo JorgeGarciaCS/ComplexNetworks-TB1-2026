@@ -1,5 +1,11 @@
 # Veredicto de los Agentes-Juez y Guion de Exposición (Hito 1)
 
+> **Documento histórico (Hito 1, superado por el Trabajo Final).** Se conserva tal como se
+> generó, salvo esta nota. Lo escribió un solo agente, sus cifras se escribieron a mano y no
+> están verificadas; en particular, **"~2500 nodos" es incorrecto**. El veredicto vigente de
+> cada bloque está en `docs/agentes/revisiones/`, y los guiones del Trabajo Final son
+> `docs/guion_video.md` y `docs/guion_exposicion.md`.
+
 ## 1. Deliberación y Veredicto de Jueces
 
 Tras revisar el repositorio, el código y el informe `docs/hito1_informe.md`, este es el dictamen final:
